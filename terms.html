@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms & Conditions — Aushadhiyog Pvt. Ltd.</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0f2310;
+      min-height: 100vh;
+      color: #e8f5e2;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: #162d17;
+      border-bottom: 1px solid #2a4a2b;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #a8d5a2;
+      letter-spacing: 0.02em;
+    }
+    .topbar-logo span { color: #c9e8c5; opacity: 0.7; font-weight: 400; font-size: 0.85rem; margin-left: 8px; }
+
+    /* ── LANGUAGE TOGGLE ── */
+    .lang-toggle {
+      display: flex;
+      background: #0f2310;
+      border: 1px solid #2a4a2b;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .lang-btn {
+      padding: 7px 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #7aaa74;
+      transition: all 0.2s;
+      letter-spacing: 0.04em;
+    }
+    .lang-btn.active {
+      background: #2a5e2a;
+      color: #d0f0ca;
+    }
+    .lang-btn:hover:not(.active) { background: #1a3a1b; color: #a8d5a2; }
+
+    /* ── MAIN CONTENT ── */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .page-header h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #c9e8c5;
+      margin-bottom: 6px;
+    }
+    .page-header .subtitle {
+      font-size: 0.92rem;
+      color: #7aaa74;
+      letter-spacing: 0.05em;
+    }
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #4a8f4a, #a8d5a2);
+      border-radius: 2px;
+      margin: 14px auto 0;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: #162d17;
+      border: 1px solid #2a4a2b;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: #1B3A1A;
+      padding: 16px 24px;
+      border-bottom: 1px solid #2a4a2b;
+    }
+    .card-header h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #a8d5a2;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .terms-list {
+      padding: 24px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .term-item {
+      display: flex;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid #1e3d1f;
+      align-items: flex-start;
+    }
+    .term-item:last-child { border-bottom: none; }
+
+    .term-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: #2a5e2a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #c9e8c5;
+      margin-top: 1px;
+    }
+
+    .term-content { flex: 1; }
+    .term-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #a8d5a2;
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+    .term-body {
+      font-size: 0.88rem;
+      color: #c2dcc0;
+      line-height: 1.6;
+    }
+
+    /* ── BACK LINK ── */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #7aaa74;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 30px;
+      padding: 10px 20px;
+      border: 1px solid #2a4a2b;
+      border-radius: 8px;
+      background: #162d17;
+      transition: all 0.2s;
+    }
+    .back-link:hover { background: #1e3d1f; color: #c9e8c5; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a1a0b;
+      border-top: 1px solid #1e3d1f;
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #4a7a44;
+      margin-top: 0;
+    }
+    footer a { color: #7aaa74; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── LANG HIDDEN ── */
+    .lang-hi, .lang-en { display: none; }
+    body.lang-hi .lang-hi { display: block; }
+    body.lang-en .lang-en { display: block; }
+    body.lang-hi .lang-hi.inline { display: inline; }
+    body.lang-en .lang-en.inline { display: inline; }
+  </style>
+</head>
+<body class="lang-hi">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-logo">
+      🌿 Aushadhiyog
+      <span>Pvt. Ltd.</span>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btnHi" onclick="setLang('hi')">हिंदी</button>
+      <button class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="container">
+
+    <div class="page-header">
+      <h1>
+        <span class="lang-hi">नियम एवं शर्तें</span>
+        <span class="lang-en">Terms &amp; Conditions</span>
+      </h1>
+      <div class="subtitle">Aushadhiyog Pvt. Ltd.</div>
+      <div class="divider"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>
+          <span class="lang-hi">किसान पंजीकरण समझौता</span>
+          <span class="lang-en">Farmer Registration Agreement</span>
+        </h2>
+      </div>
+
+      <ul class="terms-list">
+
+        <!-- 1 -->
+        <li class="term-item">
+          <div class="term-num">1</div>
+          <div class="term-content">
+            <div class="term-title">
+              <span class="lang-hi">पंजीकरण</span>
+              <span class="lang-en">Registration</span>
+            </div>
+            <div class="term-body">
+              <span class="lang-hi">किसान द्वारा दी गई जानकारी सही होनी चाहिए; गलत पाए जाने पर पंजीकरण रद्द किया जा सकता है।</span>
+              <span class="lang-en">Information provided by the farmer must be accurate; registration may be cancelled if found to be incorrect.</span>
+            </div>
+          </div>
+        </li>
+
+        <!-- 2 -->
+        <li class="term-item">
+          <div class="term-num">2</div>
+          <div class="term-content">
+            <div class="term-title">
+              <span class="lang-hi">खेती</span>
+              <span class="lang-en">Farming</span>
+            </div>
+            <div class="term-body">
+              <span class="lang-hi">किसान कंपनी के तकनीकी मार्गदर्शन का पालन करने का प्रयास करेगा; अंतिम निर्णय किसान का होगा।</span>
+              <span class="lang-en">The farmer shall endeavour to follow the company's technical guidance; however, the final decision rests with the farmer.</span>
+            </div>
+          </div>
+        </li>
+
+        <!-- 3 -->
+        <li class="term-item">
+          <div class="term-num">3</div>
+          <div class="term-content">
+            <div class="term-title">
+              <span class="lang-hi">गुणवत्ता</span>
+              <span class="lang-en">Quality</span>
+            </div>
+            <div class="term-body">
+              <span class="lang-hi">उत्पाद निर्धारित गुणवत्ता मानकों के अनुसार होना चाहिए; अन्यथा कंपनी खरीद से इंकार कर सकती है।</span>
+              <span class="lang-en">Products must meet the defined quality standards; otherwise the company reserves the right to refuse purchase.</span>
+            </div>
+          </div>
+        </li>
+
+        <!-- 4 -->
+        <li class="term-item">
+          <div class="term-num">4</div>
+          <div class="term-content">
+            <div class="term-title">
+              <span class="lang-hi">खरीद एवं मूल्य</span>
+              <span class="lang-en">Purchase &amp; Pricing</span>
+            </div>
+            <div class="term-body">
+              <span class="lang-hi">खरीद और मूल्य पारस्परिक सहमति व बाजार स्थिति के अनुसार तय होंगे।</span>
+              <span class="lang-en">Purchase and pricing shall be determined by mutual consent and prevailing market conditions.</span>
+            </div>
+          </div>
+        </li>
+
+        <!-- 5 -->
+        <li class="term-item">
+          <div class="term-num">5</div>
+          <div class="term-content">
+            <div class="term-title">
+              <span class="lang-hi">भुगतान</span>
+              <span class="lang-en">Payment</span>
+            </div>
+            <div class="term-body">
+              <span class="lang-hi">स्वीकृत उत्पाद का भुगतान निर्धारित समय में बैंक ट्रांसफर से किया जाएगा।</span>
+              <span class="lang-en">Payment for accepted produce will be made via bank transfer within the stipulated time period.</span>
+            </div>
+          </div>
+        </li>
+
+        <!-- 6 -->
+        <li class="term-item">
+          <div class="term-num">6</div>
+          <div class="term-content">
+            <div class="term-title">
+              <span class="lang-hi">डेटा उपयोग</span>
+              <span class="lang-en">Data Usage</span>
+            </div>
+            <div class="term-body">
+              <span class="lang-hi">किसान की जानकारी केवल व्यवसायिक उद्देश्यों के लिए उपयोग होगी; बिना अनुमति अनधिकृत साझा नहीं किया जाएगा।</span>
+              <span class="lang-en">Farmer information will be used for business purposes only; it will not be shared without authorisation.</span>
+            </div>
+          </div>
+        </li>
+
+        <!-- 7 -->
+        <li class="term-item">
+          <div class="term-num">7</div>
+          <div class="term-content">
+            <div class="term-title">
+              <span class="lang-hi">जोखिम</span>
+              <span class="lang-en">Risk</span>
+            </div>
+            <div class="term-body">
+              <span class="lang-hi">खेती से जुड़े प्राकृतिक जोखिम (मौसम, कीट आदि) किसान के होंगे।</span>
+              <span class="lang-en">Natural risks associated with farming (weather, pests, etc.) shall be borne by the farmer.</span>
+            </div>
+          </div>
+        </li>
+
+        <!-- 8 -->
+        <li class="term-item">
+          <div class="term-num">8</div>
+          <div class="term-content">
+            <div class="term-title">
+              <span class="lang-hi">समाप्ति</span>
+              <span class="lang-en">Termination</span>
+            </div>
+            <div class="term-body">
+              <span class="lang-hi">कोई भी पक्ष पूर्व सूचना देकर समझौता समाप्त कर सकता है।</span>
+              <span class="lang-en">Either party may terminate this agreement by giving prior written notice.</span>
+            </div>
+          </div>
+        </li>
+
+        <!-- 9 -->
+        <li class="term-item">
+          <div class="term-num">9</div>
+          <div class="term-content">
+            <div class="term-title">
+              <span class="lang-hi">विवाद</span>
+              <span class="lang-en">Dispute Resolution</span>
+            </div>
+            <div class="term-body">
+              <span class="lang-hi">विवाद का समाधान आपसी सहमति से, अन्यथा स्थानीय न्यायालय में होगा।</span>
+              <span class="lang-en">Disputes shall be resolved by mutual agreement, failing which they will be referred to the local court of jurisdiction.</span>
+            </div>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+
+    <a href="index.html" class="back-link">← 
+      <span class="lang-hi">मुख्य पृष्ठ पर वापस जाएं</span>
+      <span class="lang-en">Back to Main Page</span>
+    </a>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      <span class="lang-hi">© 2025 Aushadhiyog Pvt. Ltd. — सर्वाधिकार सुरक्षित &nbsp;|&nbsp;</span>
+      <span class="lang-en">© 2025 Aushadhiyog Pvt. Ltd. — All Rights Reserved &nbsp;|&nbsp;</span>
+      <a href="privacy.html">
+        <span class="lang-hi">गोपनीयता नीति</span>
+        <span class="lang-en">Privacy Policy</span>
+      </a>
+    </p>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.getElementById('btnHi').classList.toggle('active', lang === 'hi');
+      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+    }
+  </script>
+</body>
+</html>
