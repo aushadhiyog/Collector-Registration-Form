@@ -633,393 +633,68 @@ setInterval(function() {
     <!-- Form -->
     <form id="registrationForm" class="form-card" novalidate>
         <div class="form-card-inner">
-
-        <!-- ══ STEP 1: Personal Info ══ -->
+        <!-- ══ STEP 1: Collector Personal Details ══ -->
         <div class="form-step active" data-step="1">
-
-
-            <h2 class="step-title">
-                <span class="step-title-num">1</span>
-                <span data-hi="व्यक्तिगत एवं संपर्क जानकारी" data-en="Personal & Contact Information">व्यक्तिगत एवं संपर्क जानकारी</span>
-            </h2>
-
+            <h2 class="step-title"><span class="step-title-num">1</span><span data-hi="संग्रहकर्ता का व्यक्तिगत विवरण" data-en="Collector Personal Details">संग्रहकर्ता का व्यक्तिगत विवरण</span></h2>
+            <div class="info-banner-blue mb-6"><p class="text-sm" style="color:#1e40af;" data-hi="कृपया प्रमाण-पत्र के अनुसार सही जानकारी भरें।" data-en="Please enter the details exactly as shown on your identity documents.">कृपया प्रमाण-पत्र के अनुसार सही जानकारी भरें।</p></div>
             <div class="grid md:grid-cols-2 gap-6">
-                <div class="form-group">
-                    <label class="form-label" data-hi="पूरा नाम *" data-en="Full Name *">पूरा नाम *</label>
-                    <input type="text" name="fullName" required class="form-input" placeholder="जैसे: राम कुमार" data-hi-placeholder="जैसे: राम कुमार" data-en-placeholder="e.g., Ram Kumar Sharma">
-                </div>
-                <div class="form-group">
-                    <label class="form-label" data-hi="पिता/पति का नाम *" data-en="Father's/Husband's Name *">पिता/पति का नाम *</label>
-                    <input type="text" name="fatherName" required class="form-input" placeholder="जैसे: श्याम लाल" data-hi-placeholder="जैसे: श्याम लाला" data-en-placeholder="e.g., Shyam Lal Sharma">
-                </div>
+                <div class="form-group"><label class="form-label" data-hi="आवेदक का नाम *" data-en="Applicant Name *">आवेदक का नाम *</label><input type="text" name="fullName" required class="form-input" placeholder="पूरा नाम"></div>
+                <div class="form-group"><label class="form-label" data-hi="ग्राम *" data-en="Village *">ग्राम *</label><input type="text" name="village" required class="form-input" placeholder="ग्राम का नाम"></div>
+                <div class="form-group"><label class="form-label" data-hi="पिता/पति का नाम *" data-en="Father/Husband Name *">पिता/पति का नाम *</label><input type="text" name="fatherName" required class="form-input" placeholder="नाम"></div>
+                <div class="form-group"><label class="form-label" data-hi="पंचायत *" data-en="Panchayat *">पंचायत *</label><input type="text" name="panchayat" required class="form-input" placeholder="पंचायत का नाम"></div>
+                <div class="form-group"><label class="form-label" data-hi="आयु (वर्ष) *" data-en="Age (Years) *">आयु (वर्ष) *</label><input type="number" name="age" required min="1" max="120" class="form-input" placeholder="आयु"></div>
+                <div class="form-group"><label class="form-label" data-hi="प्रखंड *" data-en="Block *">प्रखंड *</label><input type="text" name="block" required class="form-input" placeholder="प्रखंड का नाम"></div>
+                <div class="form-group"><label class="form-label" data-hi="लिंग *" data-en="Gender *">लिंग *</label><select name="gender" required class="form-input"><option value="">चुनें</option><option value="पुरुष">पुरुष</option><option value="महिला">महिला</option><option value="अन्य">अन्य</option></select></div>
+                <div class="form-group"><label class="form-label" data-hi="जिला *" data-en="District *">जिला *</label><input type="text" name="district" required class="form-input" placeholder="जिले का नाम"></div>
+                <div class="form-group"><label class="form-label" data-hi="मोबाइल नंबर *" data-en="Mobile Number *">मोबाइल नंबर *</label><input type="tel" name="phone" required pattern="[0-9]{10}" class="form-input" placeholder="10 अंकों का मोबाइल नंबर"></div>
+                <div class="form-group"><label class="form-label" data-hi="राज्य *" data-en="State *">राज्य *</label><input type="text" name="state" required class="form-input" value="बिहार" placeholder="राज्य का नाम"></div>
             </div>
-
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="form-group">
-                    <label class="form-label" data-hi="जन्म तिथि *" data-en="Date of Birth *">जन्म तिथि *</label>
-                    <input type="date" name="dob" required class="form-input">
-                </div>
-                <div class="form-group">
-                    <label class="form-label" data-hi="आयु *" data-en="Age *">आयु *</label>
-                    <input type="number" name="age" required class="form-input" placeholder="वर्षों में" data-hi-placeholder="वर्षों में" data-en-placeholder="In years" readonly>
-                </div>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="form-group">
-                    <label class="form-label" data-hi="लिंग *" data-en="Gender *">लिंग *</label>
-                    <select name="gender" required class="form-input">
-                        <option value="" data-hi="चुनें" data-en="Select">चुनें</option>
-                        <option value="पुरुष" data-hi="पुरुष" data-en="Male">पुरुष</option>
-                        <option value="महिला" data-hi="महिला" data-en="Female">महिला</option>
-                        <option value="अन्य" data-hi="अन्य" data-en="Other">अन्य</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" data-hi="मोबाइल नंबर *" data-en="Mobile Number *">मोबाइल नंबर *</label>
-                    <input type="tel" name="phone" required pattern="[0-9]{10}" class="form-input" placeholder="10 अंकों का नंबर" data-hi-placeholder="10 अंकों का नंबर" data-en-placeholder="10 digit number">
-                </div>
-            </div>
-
-            <h3 class="section-heading">
-                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                </svg>
-                <span data-hi="पता विवरण" data-en="Address Details">पता विवरण</span>
-            </h3>
-
-            <div class="address-grid-row cols-2 mb-6">
-                <div class="form-group" style="margin-bottom:0;">
-                    <label class="form-label" data-hi="राज्य *" data-en="State *">राज्य *</label>
-                    <select name="state" id="stateSelect" required class="form-input" onchange="populateDistricts(this.value)">
-                        <option value="" data-hi="राज्य चुनें" data-en="Select State">राज्य चुनें</option>
-                        <option value="Andhra Pradesh">Andhra Pradesh</option>
-                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
-                        <option value="Assam">Assam</option>
-                        <option value="Bihar">Bihar</option>
-                        <option value="Chhattisgarh">Chhattisgarh</option>
-                        <option value="Goa">Goa</option>
-                        <option value="Gujarat">Gujarat</option>
-                        <option value="Haryana">Haryana</option>
-                        <option value="Himachal Pradesh">Himachal Pradesh</option>
-                        <option value="Jharkhand">Jharkhand</option>
-                        <option value="Karnataka">Karnataka</option>
-                        <option value="Kerala">Kerala</option>
-                        <option value="Madhya Pradesh">Madhya Pradesh</option>
-                        <option value="Maharashtra">Maharashtra</option>
-                        <option value="Manipur">Manipur</option>
-                        <option value="Meghalaya">Meghalaya</option>
-                        <option value="Mizoram">Mizoram</option>
-                        <option value="Nagaland">Nagaland</option>
-                        <option value="Odisha">Odisha</option>
-                        <option value="Punjab">Punjab</option>
-                        <option value="Rajasthan">Rajasthan</option>
-                        <option value="Sikkim">Sikkim</option>
-                        <option value="Tamil Nadu">Tamil Nadu</option>
-                        <option value="Telangana">Telangana</option>
-                        <option value="Tripura">Tripura</option>
-                        <option value="Uttar Pradesh">Uttar Pradesh</option>
-                        <option value="Uttarakhand">Uttarakhand</option>
-                        <option value="West Bengal">West Bengal</option>
-                        <option value="Andaman and Nicobar Islands">Andaman &amp; Nicobar</option>
-                        <option value="Chandigarh">Chandigarh</option>
-                        <option value="Dadra and Nagar Haveli">Dadra &amp; Nagar Haveli</option>
-                        <option value="Daman and Diu">Daman &amp; Diu</option>
-                        <option value="Delhi">Delhi</option>
-                        <option value="Jammu and Kashmir">Jammu &amp; Kashmir</option>
-                        <option value="Ladakh">Ladakh</option>
-                        <option value="Lakshadweep">Lakshadweep</option>
-                        <option value="Puducherry">Puducherry</option>
-                    </select>
-                </div>
-                <div class="form-group" style="margin-bottom:0;">
-                    <label class="form-label" data-hi="जिला *" data-en="District *">जिला *</label>
-                    <select name="district" id="districtSelect" required class="form-input">
-                        <option value="" data-hi="पहले राज्य चुनें" data-en="Select State First">पहले राज्य चुनें</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="address-grid-row cols-2 mb-6">
-                <div class="form-group" style="margin-bottom:0;">
-                    <label class="form-label" data-hi="प्रखंड/ब्लॉक *" data-en="Block *">प्रखंड/ब्लॉक *</label>
-                    <input type="text" name="block" required class="form-input" placeholder="प्रखंड का नाम" data-hi-placeholder="प्रखंड का नाम" data-en-placeholder="Block name">
-                </div>
-                <div class="form-group" style="margin-bottom:0;">
-                    <label class="form-label" data-hi="पंचायत *" data-en="Panchayat *">पंचायत *</label>
-                    <input type="text" name="panchayat" required class="form-input" placeholder="पंचायत का नाम" data-hi-placeholder="पंचायत का नाम" data-en-placeholder="Panchayat name">
-                </div>
-            </div>
-
-            <div class="address-grid-row cols-2 mb-2">
-                <div class="form-group" style="margin-bottom:0;">
-                    <label class="form-label" data-hi="गांव *" data-en="Village *">गांव *</label>
-                    <input type="text" name="village" required class="form-input" placeholder="गांव का नाम" data-hi-placeholder="गांव का नाम" data-en-placeholder="Village name">
-                </div>
-                <div class="form-group" style="margin-bottom:0;">
-                    <label class="form-label" data-hi="पिन कोड *" data-en="Pin Code *">पिन कोड *</label>
-                    <input type="text" name="pincode" required pattern="[0-9]{6}" class="form-input" placeholder="6 अंकों का पिन कोड" data-hi-placeholder="6 अंकों का पिन कोड" data-en-placeholder="6 digit pin code">
-                </div>
+            <div class="grid md:grid-cols-2 gap-6 mt-2">
+                <div class="form-group"><label class="form-label" data-hi="पंजीकरण संख्या" data-en="Registration Number">पंजीकरण संख्या</label><input type="text" name="registrationNumber" class="form-input" placeholder="कार्यालय द्वारा भरा जाएगा"></div>
+                <div class="form-group"><label class="form-label" data-hi="पंजीकरण दिनांक" data-en="Registration Date">पंजीकरण दिनांक</label><input type="date" name="registrationDate" class="form-input"></div>
             </div>
         </div>
-        <!-- END STEP 1 -->
 
-        <!-- ══ STEP 2: Land Details ══ -->
+        <!-- ══ STEP 2: Social & Economic Details ══ -->
         <div class="form-step" data-step="2">
-            <h2 class="step-title">
-                <span class="step-title-num">2</span>
-                <span data-hi="भूमि विवरण" data-en="Land Details">भूमि विवरण</span>
-            </h2>
-
-            <div class="info-banner-blue mb-6">
-                <p class="text-sm" style="color:#1e40af;" data-hi="कृपया अपनी भूमि का सटीक विवरण दें। यदि कोई भूमि नहीं है, तो 0 दर्ज करें।" data-en="Please provide accurate land details. If no land, enter 0.">कृपया अपनी भूमि का सटीक विवरण दें। यदि कोई भूमि नहीं है, तो 0 दर्ज करें।</p>
-            </div>
-
-            <h3 class="section-heading" data-hi="🌊 सिंचित भूमि" data-en="🌊 Irrigated Land">🌊 सिंचित भूमि</h3>
-            <div class="grid md:grid-cols-2 gap-6 mb-6">
-                <div class="form-group">
-                    <label class="form-label" data-hi="सिंचित भूमि (एकड़) *" data-en="Irrigated Area (Acre) *">सिंचित भूमि (एकड़) *</label>
-                    <input type="number" name="irrigatedArea" required step="0.01" min="0" class="form-input" placeholder="0.00">
-                </div>
-                <div class="form-group">
-                    <label class="form-label" data-hi="स्वामित्व *" data-en="Ownership *">स्वामित्व *</label>
-                    <select name="irrigatedOwnership" required class="form-input">
-                        <option value="" data-hi="चुनें" data-en="Select">चुनें</option>
-                        <option value="स्वयं" data-hi="स्वयं" data-en="Self">स्वयं</option>
-                        <option value="लीज" data-hi="लीज" data-en="Lease">लीज</option>
-                        <option value="साझा" data-hi="साझा" data-en="Shared">साझा</option>
-                    </select>
-                </div>
-            </div>
-
-            <h3 class="section-heading" data-hi="🌾 असिंचित भूमि" data-en="🌾 Unirrigated Land">🌾 असिंचित भूमि</h3>
-            <div class="grid md:grid-cols-2 gap-6 mb-6">
-                <div class="form-group">
-                    <label class="form-label" data-hi="असिंचित भूमि (एकड़) *" data-en="Unirrigated Area (Acre) *">असिंचित भूमि (एकड़) *</label>
-                    <input type="number" name="unirrigatedArea" required step="0.01" min="0" class="form-input" placeholder="0.00">
-                </div>
-                <div class="form-group">
-                    <label class="form-label" data-hi="स्वामित्व *" data-en="Ownership *">स्वामित्व *</label>
-                    <select name="unirrigatedOwnership" required class="form-input">
-                        <option value="" data-hi="चुनें" data-en="Select">चुनें</option>
-                        <option value="स्वयं" data-hi="स्वयं" data-en="Self">स्वयं</option>
-                        <option value="लीज" data-hi="लीज" data-en="Lease">लीज</option>
-                        <option value="साझा" data-hi="साझा" data-en="Shared">साझा</option>
-                    </select>
-                </div>
-            </div>
-
-            <h3 class="section-heading" data-hi="👥 समूह/संगठन जुड़ाव" data-en="👥 SHG/FPO Membership">👥 समूह/संगठन जुड़ाव</h3>
+            <h2 class="step-title"><span class="step-title-num">2</span><span data-hi="सामाजिक एवं आर्थिक विवरण" data-en="Social & Economic Details">सामाजिक एवं आर्थिक विवरण</span></h2>
+            <div class="form-group"><label class="form-label" data-hi="सामाजिक श्रेणी *" data-en="Social Category *">सामाजिक श्रेणी *</label><select name="socialCategory" required class="form-input"><option value="">चुनें</option><option value="अत्यंत पिछड़ा वर्ग (EBC)">अत्यंत पिछड़ा वर्ग (EBC)</option><option value="अन्य पिछड़ा वर्ग (OBC)">अन्य पिछड़ा वर्ग (OBC)</option><option value="अनुसूचित जनजाति (ST)">अनुसूचित जनजाति (ST)</option><option value="अनुसूचित जाति (SC)">अनुसूचित जाति (SC)</option><option value="अन्य">अन्य</option></select></div>
             <div class="grid md:grid-cols-2 gap-6">
-                <div class="form-group">
-                    <label class="form-label" data-hi="क्या आप किसी SHG/FPO के सदस्य हैं? *" data-en="Are you a member of any SHG/FPO? *">क्या आप किसी SHG/FPO के सदस्य हैं? *</label>
-                    <select name="shgMember" required class="form-input" onchange="toggleSHGName(this)">
-                        <option value="" data-hi="चुनें" data-en="Select">चुनें</option>
-                        <option value="हाँ" data-hi="हाँ" data-en="Yes">हाँ</option>
-                        <option value="नहीं" data-hi="नहीं" data-en="No">नहीं</option>
-                    </select>
-                </div>
-                <div class="form-group" id="shgNameGroup" style="display:none;">
-                    <label class="form-label" data-hi="समूह/संगठन का नाम" data-en="SHG/FPO Name">समूह/संगठन का नाम</label>
-                    <input type="text" name="shgName" class="form-input" placeholder="नाम दर्ज करें" data-hi-placeholder="नाम दर्ज करें" data-en-placeholder="Enter name">
-                </div>
+                <div class="form-group"><label class="form-label" data-hi="परिवार के सदस्यों की संख्या *" data-en="Number of Family Members *">परिवार के सदस्यों की संख्या *</label><input type="number" name="familyMembers" required min="1" class="form-input" placeholder="संख्या"></div>
+                <div class="form-group"><label class="form-label" data-hi="परिवार का मुख्य आजीविका स्रोत *" data-en="Main Family Livelihood *">परिवार का मुख्य आजीविका स्रोत *</label><input type="text" name="livelihood" required class="form-input" placeholder="जैसे: कृषि, मजदूरी"></div>
             </div>
+            <div class="form-group"><label class="form-label" data-hi="क्या आवेदक स्वयं सहायता समूह (SHG) से जुड़ा है? *" data-en="Is the applicant linked to an SHG? *">क्या आवेदक स्वयं सहायता समूह (SHG) से जुड़ा है? *</label><select name="shgMember" required class="form-input"><option value="">चुनें</option><option value="हाँ">हाँ</option><option value="नहीं">नहीं</option></select></div>
         </div>
-        <!-- END STEP 2 -->
 
-        <!-- ══ STEP 3: Crop Details ══ -->
+        <!-- ══ STEP 3: Natural Product Collection ══ -->
         <div class="form-step" data-step="3">
-            <h2 class="step-title">
-                <span class="step-title-num">3</span>
-                <span data-hi="फसल एवं अनुभव विवरण" data-en="Crop & Experience Details">फसल एवं अनुभव विवरण</span>
-            </h2>
-
-            <div class="mb-6">
-                <div class="flex justify-between items-center mb-4">
-                    <h3 class="section-heading" style="margin:0;border:none;padding:0;" data-hi="🌿 प्रस्तावित औषधीय फसलें" data-en="🌿 Proposed Medicinal Crops">🌿 प्रस्तावित औषधीय फसलें</h3>
-                    <button type="button" id="addCropBtn" class="btn-secondary" style="padding:.48rem 1.1rem;font-size:.78rem;" data-hi="+ फसल जोड़ें" data-en="+ Add Crop">+ फसल जोड़ें</button>
-                </div>
-                <div id="cropsContainer">
-                    <div class="crop-entry p-5 mb-4">
-                        <div class="grid md:grid-cols-3 gap-4">
-                            <div class="form-group" style="margin-bottom:0;">
-                                <label class="form-label" data-hi="फसल का नाम *" data-en="Crop Name *">फसल का नाम *</label>
-                                <input type="text" name="cropName[]" required class="form-input" placeholder="जैसे: अश्वगंधा" data-hi-placeholder="जैसे: अश्वगंधा" data-en-placeholder="e.g., Ashwagandha">
-                            </div>
-                            <div class="form-group" style="margin-bottom:0;">
-                                <label class="form-label" data-hi="बुवाई माह *" data-en="Sowing Month *">बुवाई माह *</label>
-                                <select name="cropSowing[]" required class="form-input">
-                                    <option value="" data-hi="माह चुनें" data-en="Select Month">माह चुनें</option>
-                                    <option value="जनवरी">जनवरी / January</option>
-                                    <option value="फरवरी">फरवरी / February</option>
-                                    <option value="मार्च">मार्च / March</option>
-                                    <option value="अप्रैल">अप्रैल / April</option>
-                                    <option value="मई">मई / May</option>
-                                    <option value="जून">जून / June</option>
-                                    <option value="जुलाई">जुलाई / July</option>
-                                    <option value="अगस्त">अगस्त / August</option>
-                                    <option value="सितंबर">सितंबर / September</option>
-                                    <option value="अक्टूबर">अक्टूबर / October</option>
-                                    <option value="नवंबर">नवंबर / November</option>
-                                    <option value="दिसंबर">दिसंबर / December</option>
-                                </select>
-                            </div>
-                            <div class="form-group" style="margin-bottom:0;">
-                                <label class="form-label" data-hi="कटाई माह *" data-en="Harvest Month *">कटाई माह *</label>
-                                <select name="cropHarvest[]" required class="form-input">
-                                    <option value="" data-hi="माह चुनें" data-en="Select Month">माह चुनें</option>
-                                    <option value="जनवरी">जनवरी / January</option>
-                                    <option value="फरवरी">फरवरी / February</option>
-                                    <option value="मार्च">मार्च / March</option>
-                                    <option value="अप्रैल">अप्रैल / April</option>
-                                    <option value="मई">मई / May</option>
-                                    <option value="जून">जून / June</option>
-                                    <option value="जुलाई">जुलाई / July</option>
-                                    <option value="अगस्त">अगस्त / August</option>
-                                    <option value="सितंबर">सितंबर / September</option>
-                                    <option value="अक्टूबर">अक्टूबर / October</option>
-                                    <option value="नवंबर">नवंबर / November</option>
-                                    <option value="दिसंबर">दिसंबर / December</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="info-banner-amber mb-5">
-                <p class="text-sm" style="color:#92400e;" data-hi="यदि आपने पहले औषधीय फसल उगाई है, तो कृपया विवरण दें" data-en="If you have grown medicinal crops before, please provide details">यदि आपने पहले औषधीय फसल उगाई है, तो कृपया विवरण दें</p>
-            </div>
-            <div class="form-group">
-                <label class="form-label" data-hi="क्या आपने पहले औषधीय फसल उगाई है? *" data-en="Have you grown medicinal crops before? *">क्या आपने पहले औषधीय फसल उगाई है? *</label>
-                <select name="previousMedicinal" required class="form-input">
-                    <option value="" data-hi="चुनें" data-en="Select">चुनें</option>
-                    <option value="हाँ" data-hi="हाँ" data-en="Yes">हाँ</option>
-                    <option value="नहीं" data-hi="नहीं" data-en="No">नहीं</option>
-                </select>
-            </div>
-            <div id="prevExpDetails" style="display:none;">
-                <div class="form-group">
-                    <label class="form-label" data-hi="पूर्व अनुभव का विवरण" data-en="Previous Experience Details">पूर्व अनुभव का विवरण</label>
-                    <textarea name="prevExpDescription" rows="4" class="form-input" placeholder="फसल का नाम, अवधि, और परिणाम का संक्षिप्त विवरण दें" data-hi-placeholder="फसल का नाम, अवधि, और परिणाम का संक्षिप्त विवरण दें" data-en-placeholder="Provide crop name, duration, and brief outcome"></textarea>
-                </div>
-            </div>
+            <h2 class="step-title"><span class="step-title-num">3</span><span data-hi="प्राकृतिक औषधीय उत्पाद संग्रह का विवरण" data-en="Natural Medicinal Product Collection">प्राकृतिक औषधीय उत्पाद संग्रह का विवरण</span></h2>
+            <div class="form-group"><label class="form-label" data-hi="क्या आप प्राकृतिक रूप से स्वतः उगने वाले औषधीय पौधों का संग्रह करते हैं? *" data-en="Do you collect naturally growing medicinal plants? *">क्या आप प्राकृतिक रूप से स्वतः उगने वाले औषधीय पौधों का संग्रह करते हैं? *</label><select name="collectNatural" required class="form-input"><option value="">चुनें</option><option value="हाँ">हाँ</option><option value="नहीं">नहीं</option></select></div>
+            <div class="form-group"><label class="form-label" data-hi="संग्रह का प्रमुख क्षेत्र *" data-en="Main Collection Area *">संग्रह का प्रमुख क्षेत्र *</label><select name="collectionArea" required class="form-input"><option value="">चुनें</option><option value="निजी भूमि">निजी भूमि</option><option value="सामुदायिक भूमि">सामुदायिक भूमि</option><option value="अन्य वैध एवं अनुमत क्षेत्र">अन्य वैध एवं अनुमत क्षेत्र</option></select></div>
+            <div class="mb-6"><div class="flex justify-between items-center mb-3"><h3 class="section-heading" style="margin:0;border:none;padding:0;" data-hi="संग्रह किए जाने वाले उत्पाद" data-en="Collected Products">संग्रह किए जाने वाले उत्पाद</h3></div><div class="overflow-x-auto"><table class="w-full" style="min-width:720px;border-collapse:collapse;"><thead><tr style="background:var(--brand);color:#fff;"><th style="padding:.65rem;text-align:left;">क्रम</th><th style="padding:.65rem;text-align:left;">उत्पाद के नाम</th><th style="padding:.65rem;text-align:left;">उत्पाद के प्रकार</th><th style="padding:.65rem;text-align:left;">उपलब्धता ऋतु / मास</th><th style="padding:.65rem;text-align:left;">सूखा / कच्चा</th><th style="padding:.65rem;text-align:left;">मात्रा (kg)</th></tr></thead><tbody>
+<tr><td style="padding:.4rem;border:1px solid var(--border);">1</td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productName[]" required class="form-input" style="min-width:120px;" placeholder="उत्पाद"></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productType[]" class="form-input" style="min-width:120px;" placeholder="जैसे: जड़ी"></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productSeason[]" class="form-input" style="min-width:120px;" placeholder="माह / मौसम"></td><td style="padding:.35rem;border:1px solid var(--border);"><select name="productForm[]" class="form-input"><option value="">चुनें</option><option value="सूखा">सूखा</option><option value="कच्चा">कच्चा</option></select></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="number" name="productQuantity[]" min="0" step="0.01" class="form-input" style="min-width:80px;" placeholder="kg"></td></tr><tr><td style="padding:.4rem;border:1px solid var(--border);">2</td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productName[]"  class="form-input" style="min-width:120px;" placeholder="उत्पाद"></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productType[]" class="form-input" style="min-width:120px;" placeholder="जैसे: जड़ी"></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productSeason[]" class="form-input" style="min-width:120px;" placeholder="माह / मौसम"></td><td style="padding:.35rem;border:1px solid var(--border);"><select name="productForm[]" class="form-input"><option value="">चुनें</option><option value="सूखा">सूखा</option><option value="कच्चा">कच्चा</option></select></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="number" name="productQuantity[]" min="0" step="0.01" class="form-input" style="min-width:80px;" placeholder="kg"></td></tr><tr><td style="padding:.4rem;border:1px solid var(--border);">3</td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productName[]"  class="form-input" style="min-width:120px;" placeholder="उत्पाद"></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productType[]" class="form-input" style="min-width:120px;" placeholder="जैसे: जड़ी"></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productSeason[]" class="form-input" style="min-width:120px;" placeholder="माह / मौसम"></td><td style="padding:.35rem;border:1px solid var(--border);"><select name="productForm[]" class="form-input"><option value="">चुनें</option><option value="सूखा">सूखा</option><option value="कच्चा">कच्चा</option></select></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="number" name="productQuantity[]" min="0" step="0.01" class="form-input" style="min-width:80px;" placeholder="kg"></td></tr><tr><td style="padding:.4rem;border:1px solid var(--border);">4</td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productName[]"  class="form-input" style="min-width:120px;" placeholder="उत्पाद"></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productType[]" class="form-input" style="min-width:120px;" placeholder="जैसे: जड़ी"></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productSeason[]" class="form-input" style="min-width:120px;" placeholder="माह / मौसम"></td><td style="padding:.35rem;border:1px solid var(--border);"><select name="productForm[]" class="form-input"><option value="">चुनें</option><option value="सूखा">सूखा</option><option value="कच्चा">कच्चा</option></select></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="number" name="productQuantity[]" min="0" step="0.01" class="form-input" style="min-width:80px;" placeholder="kg"></td></tr><tr><td style="padding:.4rem;border:1px solid var(--border);">5</td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productName[]"  class="form-input" style="min-width:120px;" placeholder="उत्पाद"></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productType[]" class="form-input" style="min-width:120px;" placeholder="जैसे: जड़ी"></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="text" name="productSeason[]" class="form-input" style="min-width:120px;" placeholder="माह / मौसम"></td><td style="padding:.35rem;border:1px solid var(--border);"><select name="productForm[]" class="form-input"><option value="">चुनें</option><option value="सूखा">सूखा</option><option value="कच्चा">कच्चा</option></select></td><td style="padding:.35rem;border:1px solid var(--border);"><input type="number" name="productQuantity[]" min="0" step="0.01" class="form-input" style="min-width:80px;" placeholder="kg"></td></tr></tbody></table></div></div>
+            <div class="grid md:grid-cols-2 gap-6"><div class="form-group"><label class="form-label">संग्रह किए जाने वाले उत्पादों के प्रमुख भाग</label><div class="grid grid-cols-2 gap-2 text-sm"><label class="flex items-center gap-2"><input type="checkbox" name="productParts[]" value="पत्तियाँ"> पत्तियाँ</label><label class="flex items-center gap-2"><input type="checkbox" name="productParts[]" value="फूल"> फूल</label><label class="flex items-center gap-2"><input type="checkbox" name="productParts[]" value="फल"> फल</label><label class="flex items-center gap-2"><input type="checkbox" name="productParts[]" value="बीज"> बीज</label><label class="flex items-center gap-2"><input type="checkbox" name="productParts[]" value="जड़"> जड़</label><label class="flex items-center gap-2"><input type="checkbox" name="productParts[]" value="छाल"> छाल</label><label class="flex items-center gap-2"><input type="checkbox" name="productParts[]" value="गोंद"> गोंद</label><label class="flex items-center gap-2"><input type="checkbox" name="productParts[]" value="कंद/अन्य"> कंद/अन्य</label></div></div><div class="form-group"><label class="form-label">संग्रह की अनुमानित मात्रा</label><input type="text" name="estimatedQuantity" class="form-input" placeholder="कुल मात्रा"></div><div class="form-group"><label class="form-label">संग्रह की उपलब्ध अवधि/मौसम</label><input type="text" name="collectionSeason" class="form-input" placeholder="अवधि / मौसम"></div><div class="form-group"><label class="form-label">वर्तमान में उत्पाद कहाँ बेचते हैं?</label><input type="text" name="currentBuyer" class="form-input" placeholder="बाजार / खरीदार"></div></div>
+            <div class="form-group"><label class="form-label">क्या आप उत्पादों की सफाई, सुखाई एवं छंटाई कर सकते हैं?</label><select name="processingAbility" class="form-input"><option value="">चुनें</option><option value="हाँ">हाँ</option><option value="नहीं">नहीं</option><option value="प्रशिक्षण आवश्यक">प्रशिक्षण आवश्यक</option></select></div>
         </div>
-        <!-- END STEP 3 -->
 
-        <!-- ══ STEP 4: Photo & Verification ══ -->
+        <!-- ══ STEP 4: Support, Photo & Verification ══ -->
         <div class="form-step" data-step="4">
-            <h2 class="step-title">
-                <span class="step-title-num">4</span>
-                <span data-hi="फोटो और सत्यापन" data-en="Photo & Verification">फोटो और सत्यापन</span>
-            </h2>
-
-            <div class="mb-8">
-                <h3 class="section-heading" data-hi="📷 पासपोर्ट साइज फोटो *" data-en="📷 Passport Size Photo *">📷 पासपोर्ट साइज फोटो *</h3>
-                <div class="info-banner-blue mb-4">
-                    <p class="text-sm" style="color:#1e40af;" data-hi="कृपया स्पष्ट पासपोर्ट साइज फोटो अपलोड करें (अधिकतम 500KB)" data-en="Please upload a clear passport size photo (max 500KB)">कृपया स्पष्ट पासपोर्ट साइज फोटो अपलोड करें (अधिकतम 500KB)</p>
-                </div>
-                <div id="photoUploadArea" class="upload-area">
-                    <svg class="w-12 h-12 mx-auto mb-3" style="color:var(--muted2);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                    <p style="color:var(--ink2);margin-bottom:.4rem;font-weight:600;font-size:.92rem;" data-hi="फोटो अपलोड करने के लिए क्लिक करें" data-en="Click to upload photo">फोटो अपलोड करने के लिए क्लिक करें</p>
-                    <p style="font-size:.8rem;color:var(--muted);" data-hi="JPG, PNG (अधिकतम 500KB)" data-en="JPG, PNG (max 500KB)">JPG, PNG (अधिकतम 500KB)</p>
-                </div>
-                <input type="file" id="photoInput" accept="image/jpeg,image/png,image/jpg" style="display:none;">
-                <div id="photoPreviewBox" style="display:none;" class="mt-4 relative">
-                    <img id="photoPreview" class="max-w-xs mx-auto rounded-xl shadow-md border-4" style="border-color:var(--brand);">
-                    <button type="button" onclick="clearPhoto()" class="absolute top-2 right-2 bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-600 transition" style="transform:translate(50%,-50%);">×</button>
-                </div>
-            </div>
-
-            <!-- WhatsApp Banner -->
-            <div class="wa-banner">
-                <p style="margin:0;font-size:.9rem;font-weight:600;color:#166534;" data-hi="अधिक जानकारी और सहायता के लिए, WhatsApp पर हमसे जुड़ें" data-en="For further queries and information, connect with us via WhatsApp">अधिक जानकारी और सहायता के लिए, WhatsApp पर हमसे जुड़ें</p>
-                <a href="https://wa.me/917004070520" target="_blank" rel="noopener noreferrer"
-                   style="display:inline-flex;align-items:center;gap:.5rem;background:#25D366;color:#fff;font-weight:700;font-size:.875rem;padding:.55rem 1.35rem;border-radius:.6rem;text-decoration:none;transition:all .22s;box-shadow:0 3px 12px rgba(37,211,102,.3);letter-spacing:.02em;"
-                   onmouseover="this.style.background='#1ebe5d';this.style.transform='translateY(-1px)'" onmouseout="this.style.background='#25D366';this.style.transform='translateY(0)'">
-                    <svg style="width:18px;height:18px;fill:#fff;flex-shrink:0;" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                    <span>Click Me &nbsp;7004070520</span>
-                </a>
-            </div>
-
-            <!-- Terms & Conditions — language synced with header toggle -->
-            <div class="terms-card">
-                <h3 style="font-size:.88rem;font-weight:800;color:var(--brand);margin-bottom:.9rem;letter-spacing:.04em;text-transform:uppercase;" data-hi="📋 नियम एवं शर्तें" data-en="📋 Terms & Conditions">📋 नियम एवं शर्तें</h3>
-                <div class="terms-scroll-box">
-                    <div id="step4TermsHi">
-                        <ol style="padding-left:1.2rem;margin:0;list-style:decimal;font-size:.84rem;line-height:1.8;">
-                            <li style="margin-bottom:.35rem;">मेरे द्वारा दी गई सभी जानकारी सही है।</li>
-                            <li style="margin-bottom:.35rem;">मैं कंपनी के तकनीकी मार्गदर्शन का पालन करने का प्रयास करूंगा/करूंगी।</li>
-                            <li style="margin-bottom:.35rem;">मैं गुणवत्ता मानकों का पालन करूंगा/करूंगी।</li>
-                            <li style="margin-bottom:.35rem;">उत्पाद की खरीद एवं मूल्य पारस्परिक सहमति से तय होंगे।</li>
-                            <li style="margin-bottom:.35rem;">स्वीकृत उत्पाद का भुगतान बैंक माध्यम से किया जाएगा।</li>
-                            <li style="margin-bottom:.35rem;">मेरी जानकारी का उपयोग केवल खेती, पंजीकरण, फसल योजना, ट्रेसेबिलिटी, और खरीद/भुगतान से जुड़े कार्यों के लिए किया जाएगा।</li>
-                            <li>खेती से जुड़े प्राकृतिक जोखिम मेरी जिम्मेदारी होंगे।</li>
-                        </ol>
-                    </div>
-                    <div id="step4TermsEn" style="display:none;">
-                        <ol style="padding-left:1.2rem;margin:0;list-style:decimal;font-size:.84rem;line-height:1.8;">
-                            <li style="margin-bottom:.35rem;">All information provided by me is correct.</li>
-                            <li style="margin-bottom:.35rem;">I will endeavour to follow the company's technical guidance.</li>
-                            <li style="margin-bottom:.35rem;">I will adhere to quality standards.</li>
-                            <li style="margin-bottom:.35rem;">Purchase and pricing of produce will be mutually agreed upon.</li>
-                            <li style="margin-bottom:.35rem;">Payment for accepted produce will be made via bank transfer.</li>
-                            <li style="margin-bottom:.35rem;">My information will be used only for farming, registration, crop planning, traceability, and procurement/payment-related activities.</li>
-                            <li>Natural risks related to farming will be my responsibility.</li>
-                        </ol>
-                    </div>
-                </div>
-                <label class="flex items-start gap-3 cursor-pointer p-3 rounded-lg hover:bg-green-50 transition" style="margin-top:.25rem;">
-                    <input type="checkbox" name="termsAccepted" required class="mt-0.5 w-5 h-5 cursor-pointer flex-shrink-0" style="accent-color:var(--brand);">
-                    <span style="font-weight:700;color:var(--ink2);font-size:.88rem;letter-spacing:.01em;" data-hi="मैं उपरोक्त नियम एवं शर्तों को स्वीकार करता/करती हूं *" data-en="I accept the above Terms & Conditions *">मैं उपरोक्त नियम एवं शर्तों को स्वीकार करता/करती हूं *</span>
-                </label>
-            </div>
+            <h2 class="step-title"><span class="step-title-num">4</span><span data-hi="सत्यापन एवं परियोजना से अपेक्षित सहयोग" data-en="Verification & Project Support">सत्यापन एवं परियोजना से अपेक्षित सहयोग</span></h2>
+            <h3 class="section-heading">परियोजना से अपेक्षित सहयोग</h3>
+            <p class="text-sm mb-3" style="color:var(--ink2);">आपको किस प्रकार की सहायता चाहिए? (एक या अधिक चुनें)</p>
+            <div class="grid md:grid-cols-2 gap-3 mb-7"><label class="flex items-start gap-2 p-3 rounded-lg" style="background:var(--cream);"><input type="checkbox" name="support[]" value="औषधीय पौधों की पहचान संबंधी प्रशिक्षण" class="mt-1" style="accent-color:var(--brand);"><span>औषधीय पौधों की पहचान संबंधी प्रशिक्षण</span></label><label class="flex items-start gap-2 p-3 rounded-lg" style="background:var(--cream);"><input type="checkbox" name="support[]" value="वैज्ञानिक एवं सतत संग्रह प्रशिक्षण" class="mt-1" style="accent-color:var(--brand);"><span>वैज्ञानिक एवं सतत संग्रह प्रशिक्षण</span></label><label class="flex items-start gap-2 p-3 rounded-lg" style="background:var(--cream);"><input type="checkbox" name="support[]" value="सफाई, सुखाई, ग्रेडिंग एवं पैकेजिंग प्रशिक्षण" class="mt-1" style="accent-color:var(--brand);"><span>सफाई, सुखाई, ग्रेडिंग एवं पैकेजिंग प्रशिक्षण</span></label><label class="flex items-start gap-2 p-3 rounded-lg" style="background:var(--cream);"><input type="checkbox" name="support[]" value="संग्रह केंद्र की सुविधा" class="mt-1" style="accent-color:var(--brand);"><span>संग्रह केंद्र की सुविधा</span></label><label class="flex items-start gap-2 p-3 rounded-lg" style="background:var(--cream);"><input type="checkbox" name="support[]" value="बाजार एवं खरीदारों से संपर्क" class="mt-1" style="accent-color:var(--brand);"><span>बाजार एवं खरीदारों से संपर्क</span></label><label class="flex items-start gap-2 p-3 rounded-lg" style="background:var(--cream);"><input type="checkbox" name="support[]" value="उचित मूल्य पर उत्पाद बिक्री की सुविधा" class="mt-1" style="accent-color:var(--brand);"><span>उचित मूल्य पर उत्पाद बिक्री की सुविधा</span></label><label class="flex items-start gap-2 p-3 rounded-lg" style="background:var(--cream);"><input type="checkbox" name="support[]" value="स्वरोजगार एवं आजीविका संबंधी मार्गदर्शन" class="mt-1" style="accent-color:var(--brand);"><span>स्वरोजगार एवं आजीविका संबंधी मार्गदर्शन</span></label></div>
+            <div class="form-group"><label class="form-label">अन्य सहयोग</label><input type="text" name="assistanceOther" class="form-input" placeholder="अन्य सहायता लिखें"></div>
+            <div class="mb-8"><h3 class="section-heading">📷 किसान फोटो *</h3><div class="info-banner-blue mb-4"><p class="text-sm" style="color:#1e40af;">स्पष्ट फोटो अपलोड करें (अधिकतम 500KB)। यही फोटो PDF में संलग्न होगी।</p></div><div id="photoUploadArea" class="upload-area"><svg class="w-12 h-12 mx-auto mb-3" style="color:var(--muted2);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg><p style="color:var(--ink2);margin-bottom:.4rem;font-weight:600;font-size:.92rem;">फोटो अपलोड करने के लिए क्लिक करें</p><p style="font-size:.8rem;color:var(--muted);">JPG, PNG (अधिकतम 500KB)</p></div><input type="file" id="photoInput" accept="image/jpeg,image/png,image/jpg" style="display:none;"><div id="photoPreviewBox" style="display:none;" class="mt-4 relative"><img id="photoPreview" class="max-w-xs mx-auto rounded-xl shadow-md border-4" style="border-color:var(--brand);"><button type="button" onclick="clearPhoto()" class="absolute top-2 right-2 bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center">×</button></div></div>
+            <div class="terms-card"><h3 style="font-size:.88rem;font-weight:800;color:var(--brand);margin-bottom:.9rem;text-transform:uppercase;">आवेदक की घोषणा</h3><div class="terms-scroll-box" style="font-size:.86rem;line-height:1.75;"><p>मैं घोषणा करता/करती हूँ कि इस प्रपत्र में दी गई जानकारी मेरी जानकारी के अनुसार सत्य है। मैं प्राकृतिक रूप से उपलब्ध औषधीय पौधों एवं गैर-काष्ठ वन उत्पादों का संग्रह पर्यावरण संरक्षण, जैव विविधता तथा लागू कानूनों एवं स्थानीय नियमों का पालन करते हुए करने के लिए सहमत हूँ। मैं दुर्लभ एवं संरक्षित प्रजातियों के अवैध संग्रह, अनावश्यक कटाई तथा प्राकृतिक संसाधनों को नुकसान पहुँचाने वाली गतिविधियों में भाग नहीं लूँगा/लूँगी। मैं वसुधा औषध के माध्यम से प्रशिक्षण, संग्रह, प्रसंस्करण एवं विपणन संबंधी उपलब्ध सुविधाओं का लाभ लेने हेतु सहमत हूँ।</p></div><label class="flex items-start gap-3 cursor-pointer p-3 rounded-lg" style="margin-top:.25rem;"><input type="checkbox" name="termsAccepted" required class="mt-1 w-5 h-5" style="accent-color:var(--brand);"><span style="font-weight:700;color:var(--ink2);font-size:.88rem;">मैं उपरोक्त घोषणा को स्वीकार करता/करती हूँ *</span></label></div>
+            <div class="grid md:grid-cols-2 gap-6 mt-6"><div class="form-group"><label class="form-label">आवेदक के हस्ताक्षर/अंगूठे का निशान</label><input type="text" name="applicantSignature" class="form-input" placeholder="नाम / हस्ताक्षर"></div><div class="form-group"><label class="form-label">स्थान</label><input type="text" name="place" class="form-input" placeholder="स्थान"></div><div class="form-group"><label class="form-label">दिनांक</label><input type="date" name="declarationDate" class="form-input"></div><div class="form-group"><label class="form-label">सर्वेक्षणकर्ता के हस्ताक्षर</label><input type="text" name="surveyorSignature" class="form-input" placeholder="हस्ताक्षर"></div></div>
         </div>
-        <!-- END STEP 4 -->
 
-        <!-- ══ REVIEW TAB (shown after Submit click, before final confirm) ══ -->
-        <div class="form-step" id="reviewStep" data-step="5" style="display:none;">
-            <h2 class="step-title">
-                <span class="step-title-num" style="background:linear-gradient(145deg,#2B7A4F,#1B5E3A);">✓</span>
-                <span data-hi="जानकारी की समीक्षा करें" data-en="Review Your Information">जानकारी की समीक्षा करें</span>
-            </h2>
-            <div class="info-banner-blue mb-5">
-                <p style="color:#1e40af;font-size:.88rem;" data-hi="कृपया नीचे अपनी सभी जानकारी की जांच करें। यदि कोई गलती हो तो Edit पर क्लिक करें।" data-en="Please review all your information below. If anything is wrong, click Edit to go back and fix it.">कृपया नीचे अपनी सभी जानकारी की जांच करें। यदि कोई गलती हो तो Edit पर क्लिक करें।</p>
-            </div>
-            <!-- Review Panel -->
-            <div id="reviewPanel" style="margin-bottom:1.75rem;border:1.5px solid var(--border);border-radius:1rem;overflow:hidden;box-shadow:var(--shadow-sm);"></div>
-            <!-- Action Buttons Row -->
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.2rem;border-top:1.5px solid var(--border);">
-                <button type="button" id="editFormBtn" onclick="exitReviewMode()"
-                    style="display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.6rem;background:#fff;color:var(--brand);border:1.5px solid var(--brand);border-radius:.55rem;font-weight:700;font-size:.875rem;cursor:pointer;transition:all .25s;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 2px 8px rgba(0,0,0,.06);"
-                    onmouseover="this.style.background='var(--cream)'" onmouseout="this.style.background='#fff'"
-                    data-hi="✏️ Edit — जानकारी सुधारें" data-en="✏️ Edit Information">✏️ Edit — जानकारी सुधारें</button>
-                <div style="display:flex;align-items:center;gap:.5rem;">
-                    <button type="button" id="downloadPdfReviewBtn" onclick="downloadPDFPreview()"
-                        style="display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.4rem;background:var(--cream);color:var(--brand);border:1.5px solid var(--brand);border-radius:.55rem;font-weight:600;font-size:.82rem;cursor:pointer;transition:all .25s;letter-spacing:.03em;text-transform:uppercase;"
-                        onmouseover="this.style.background='var(--brand);this.style.color=\'#fff\'"
-                        data-hi="📄 PDF डाउनलोड" data-en="📄 Download PDF">📄 PDF डाउनलोड</button>
-                    <button type="button" id="confirmRegBtn" onclick="confirmAndSubmit()"
-                        style="display:inline-flex;align-items:center;gap:.5rem;padding:.88rem 2.2rem;background:linear-gradient(135deg,var(--brand) 0%,#0f2310 100%);color:#fff;border:none;border-radius:.55rem;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .28s;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 4px 18px rgba(27,58,26,.4);"
-                        onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 26px rgba(27,58,26,.52)'" onmouseout="this.style.transform='none';this.style.boxShadow='0 4px 18px rgba(27,58,26,.4)'"
-                        data-hi="✅ पंजीकरण की पुष्टि करें" data-en="✅ Confirm Registration">✅ पंजीकरण की पुष्टि करें</button>
-                </div>
-            </div>
-        </div>
-        <!-- END REVIEW STEP -->
+        <!-- ══ REVIEW TAB ══ -->
+        <div class="form-step" id="reviewStep" data-step="5" style="display:none;"><h2 class="step-title"><span class="step-title-num" style="background:linear-gradient(145deg,#2B7A4F,#1B5E3A);">✓</span><span>जानकारी की समीक्षा करें</span></h2><div class="info-banner-blue mb-5"><p style="color:#1e40af;font-size:.88rem;">कृपया नीचे अपनी सभी जानकारी की जांच करें। यदि कोई गलती हो तो Edit पर क्लिक करें।</p></div><div id="reviewPanel" style="margin-bottom:1.75rem;border:1.5px solid var(--border);border-radius:1rem;overflow:hidden;box-shadow:var(--shadow-sm);"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.2rem;border-top:1.5px solid var(--border);"><button type="button" id="editFormBtn" onclick="exitReviewMode()" style="display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.6rem;background:#fff;color:var(--brand);border:1.5px solid var(--brand);border-radius:.55rem;font-weight:700;cursor:pointer;" data-hi="✏️ Edit — जानकारी सुधारें" data-en="✏️ Edit Information">✏️ Edit — जानकारी सुधारें</button><div style="display:flex;align-items:center;gap:.5rem;"><button type="button" id="downloadPdfReviewBtn" onclick="downloadPDFPreview()" style="display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.4rem;background:var(--cream);color:var(--brand);border:1.5px solid var(--brand);border-radius:.55rem;font-weight:600;cursor:pointer;">📄 PDF डाउनलोड</button><button type="button" id="confirmRegBtn" onclick="confirmAndSubmit()" style="display:inline-flex;align-items:center;gap:.5rem;padding:.88rem 2.2rem;background:linear-gradient(135deg,var(--brand) 0%,#0f2310 100%);color:#fff;border:none;border-radius:.55rem;font-weight:700;cursor:pointer;">✅ पंजीकरण की पुष्टि करें</button></div></div></div>
 
         <!-- ── Navigation ── -->
-        <div class="flex justify-between mt-9 gap-4 pt-6 no-print" style="border-top:1.5px solid var(--border);" id="navBar">
-            <button type="button" id="prevBtn" class="btn-secondary" style="display:none;" data-hi="पिछला" data-en="Previous">पिछला</button>
-            <div class="flex gap-3 ml-auto flex-wrap justify-end">
-                <button type="button" id="downloadPdfBtn" onclick="downloadPDFPreview()" class="btn-download" style="display:none;" data-hi="📄 PDF डाउनलोड करें" data-en="📄 Download PDF">📄 PDF डाउनलोड करें</button>
-                <button type="button" id="nextBtn" class="btn-primary" data-hi="अगला ►" data-en="Next">अगला</button>
-                <button type="button" id="submitBtn" class="btn-submit" style="display:none;" onclick="openReviewMode()" data-hi="जमा करें और समीक्षा करें" data-en="Submit & Review">जमा करें और समीक्षा करें</button>
-            </div>
-        </div>
+        <div class="flex justify-between mt-9 gap-4 pt-6 no-print" style="border-top:1.5px solid var(--border);" id="navBar"><button type="button" id="prevBtn" class="btn-secondary" style="display:none;" data-hi="पिछला" data-en="Previous">पिछला</button><div class="flex gap-3 ml-auto flex-wrap justify-end"><button type="button" id="downloadPdfBtn" onclick="downloadPDFPreview()" class="btn-download" style="display:none;">📄 PDF डाउनलोड करें</button><button type="button" id="nextBtn" class="btn-primary">अगला ►</button><button type="button" id="submitBtn" class="btn-submit" style="display:none;" onclick="openReviewMode()">जमा करें और समीक्षा करें ✓</button></div></div>
+
 
         </div><!-- /form-card-inner -->
     </form>

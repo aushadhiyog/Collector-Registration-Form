@@ -147,10 +147,7 @@ const stepTouched = { 1: false, 2: false, 3: false, 4: false };
 // ==========================================
 document.addEventListener('DOMContentLoaded', function() {
     initializeForm();
-    initializeCropManagement();
     initializePhotoUpload();
-    initializeDOBAutoAge();
-    initializePrevExpToggle();
     initializeTitleCase();
     initializeInlineValidation();
 
@@ -465,32 +462,11 @@ function populateReviewPanel() {
     const panel = document.getElementById('reviewPanel');
     if (!panel) return;
     const fd = collectFormData();
-    const row = (lbl, val) => `<tr><td style="padding:4px 8px;font-weight:600;color:#3A342C;font-size:.78rem;white-space:nowrap;">${lbl}</td><td style="padding:4px 8px;font-size:.78rem;color:#181511;">${val || '—'}</td></tr>`;
-    const sec = (title) => `<tr><td colspan="2" style="padding:5px 8px 3px;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1B3A1A;">${title}</td></tr>`;
-
-    const cropRows = fd.crops.map((c,i) => row(`Crop ${i+1}`, `${c.name} (${c.sowingMonth} → ${c.harvestMonth})`)).join('');
-
-    panel.innerHTML = `
-      <table style="width:100%;border-collapse:collapse;border:1px solid #DDD3C0;border-radius:.5rem;overflow:hidden;">
-        ${sec('1. Personal Information')}
-        ${row('Full Name', fd.fullName)}
-        ${row('Father/Husband', fd.fatherName)}
-        ${row('DOB / Age', fd.dob + ' / ' + fd.age + ' yrs')}
-        ${row('Gender', fd.gender)}
-        ${row('Mobile', fd.phone)}
-        ${sec('2. Address')}
-        ${row('State / District', fd.state + ' / ' + fd.district)}
-        ${row('Block / Panchayat', fd.block + ' / ' + fd.panchayat)}
-        ${row('Village / Pin', fd.village + ' / ' + fd.pincode)}
-        ${sec('3. Land & SHG')}
-        ${row('Irrigated (Acre)', fd.irrigatedArea + ' — ' + fd.irrigatedOwnership)}
-        ${row('Unirrigated (Acre)', fd.unirrigatedArea + ' — ' + fd.unirrigatedOwnership)}
-        ${row('SHG/FPO Member', fd.shgMember + (fd.shgName ? ' (' + fd.shgName + ')' : ''))}
-        ${sec('4. Crops & Experience')}
-        ${cropRows}
-        ${row('Prev. Medicinal Exp.', fd.previousMedicinal)}
-        ${fd.prevExpDescription ? row('Details', fd.prevExpDescription) : ''}
-      </table>`;
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const row = (lbl, val) => `<tr><td style="padding:5px 8px;font-weight:600;color:#3A342C;font-size:.78rem;white-space:nowrap;">${esc(lbl)}</td><td style="padding:5px 8px;font-size:.78rem;color:#181511;">${esc(val || '—')}</td></tr>`;
+    const sec = (title) => `<tr><td colspan="2" style="padding:6px 8px;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1B3A1A;">${esc(title)}</td></tr>`;
+    const products = fd.products.filter(p => p.name || p.type || p.season || p.quantity).map((p, i) => row(`Product ${i + 1}`, `${p.name} | ${p.type} | ${p.season} | ${p.form} | ${p.quantity} kg`)).join('');
+    panel.innerHTML = `<table style="width:100%;border-collapse:collapse;">${sec('1. Collector Personal Details')}${row('Name', fd.fullName)}${row('Father/Husband', fd.fatherName)}${row('Age / Gender', fd.age + ' / ' + fd.gender)}${row('Mobile', fd.phone)}${row('Village / Panchayat', fd.village + ' / ' + fd.panchayat)}${row('Block / District / State', fd.block + ' / ' + fd.district + ' / ' + fd.state)}${sec('2. Social & Economic Details')}${row('Category', fd.socialCategory)}${row('Family Members', fd.familyMembers)}${row('Main Livelihood', fd.livelihood)}${row('SHG Member', fd.shgMember)}${sec('3. Natural Product Collection')}${row('Collects Natural Plants', fd.collectNatural)}${row('Collection Area', fd.collectionArea)}${products}${row('Product Parts', fd.productParts.join(', '))}${row('Estimated Quantity / Season', fd.estimatedQuantity + ' / ' + fd.collectionSeason)}${row('Current Buyer', fd.currentBuyer)}${row('Cleaning/Drying/Sorting', fd.processingAbility)}${sec('4. Support & Verification')}${row('Requested Support', fd.support.join(', '))}${row('Other Support', fd.assistanceOther)}${row('Declaration', fd.termsAccepted ? 'Accepted' : 'Not accepted')}</table>`;
 }
 
 // ==========================================
@@ -614,50 +590,18 @@ function initializeCropManagement() {
 function collectFormData() {
     const form = document.getElementById('registrationForm');
     const formData = new FormData(form);
-
-    const cropNames = formData.getAll('cropName[]');
-    const cropSowing = formData.getAll('cropSowing[]');
-    const cropHarvest = formData.getAll('cropHarvest[]');
-    const crops = cropNames.map((name, i) => ({
-        name: name,
-        sowingMonth: cropSowing[i] || '',
-        harvestMonth: cropHarvest[i] || ''
-    }));
-
-    const regNumber = 'KR' + Date.now().toString().slice(-8);
+    const names = formData.getAll('productName[]');
+    const types = formData.getAll('productType[]');
+    const seasons = formData.getAll('productSeason[]');
+    const forms = formData.getAll('productForm[]');
+    const quantities = formData.getAll('productQuantity[]');
+    const products = names.map((name, i) => ({ name: name || '', type: types[i] || '', season: seasons[i] || '', form: forms[i] || '', quantity: quantities[i] || '' }));
+    const regNumber = formData.get('registrationNumber') || ('KR' + Date.now().toString().slice(-8));
     const now = new Date();
-    const submittedAt = now.toLocaleString('en-IN', {
-        timeZone: 'Asia/Kolkata',
-        day: '2-digit', month: '2-digit', year: 'numeric',
-        hour: '2-digit', minute: '2-digit'
-    });
-
+    const submittedAt = now.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     return {
-        fullName: formData.get('fullName') || '',
-        fatherName: formData.get('fatherName') || '',
-        dob: formData.get('dob') || '',
-        age: formData.get('age') || '',
-        gender: formData.get('gender') || '',
-        phone: formData.get('phone') || '',
-        altPhone: formData.get('altPhone') || '',
-        village: formData.get('village') || '',
-        panchayat: formData.get('panchayat') || '',
-        block: formData.get('block') || '',
-        district: formData.get('district') || '',
-        state: formData.get('state') || '',
-        pincode: formData.get('pincode') || '',
-        irrigatedArea: formData.get('irrigatedArea') || '0',
-        irrigatedOwnership: formData.get('irrigatedOwnership') || '',
-        unirrigatedArea: formData.get('unirrigatedArea') || '0',
-        unirrigatedOwnership: formData.get('unirrigatedOwnership') || '',
-        shgMember: formData.get('shgMember') || '',
-        shgName: formData.get('shgName') || '',
-        crops: crops,
-        previousMedicinal: formData.get('previousMedicinal') || '',
-        prevExpDescription: formData.get('prevExpDescription') || '',
-        photo: photoDataUrl,
-        regNumber: regNumber,
-        submittedAt: submittedAt
+        fullName: formData.get('fullName') || '', fatherName: formData.get('fatherName') || '', age: formData.get('age') || '', gender: formData.get('gender') || '', phone: formData.get('phone') || '', village: formData.get('village') || '', panchayat: formData.get('panchayat') || '', block: formData.get('block') || '', district: formData.get('district') || '', state: formData.get('state') || '', registrationDate: formData.get('registrationDate') || '',
+        socialCategory: formData.get('socialCategory') || '', familyMembers: formData.get('familyMembers') || '', livelihood: formData.get('livelihood') || '', shgMember: formData.get('shgMember') || '', collectNatural: formData.get('collectNatural') || '', collectionArea: formData.get('collectionArea') || '', products, productParts: formData.getAll('productParts[]'), estimatedQuantity: formData.get('estimatedQuantity') || '', collectionSeason: formData.get('collectionSeason') || '', currentBuyer: formData.get('currentBuyer') || '', processingAbility: formData.get('processingAbility') || '', support: formData.getAll('support[]'), assistanceOther: formData.get('assistanceOther') || '', applicantSignature: formData.get('applicantSignature') || '', place: formData.get('place') || '', declarationDate: formData.get('declarationDate') || '', surveyorSignature: formData.get('surveyorSignature') || '', termsAccepted: formData.get('termsAccepted') === 'on', photo: photoDataUrl, regNumber, submittedAt
     };
 }
 
@@ -675,456 +619,33 @@ async function handleFormSubmit(e) {
 async function generatePDF(data) {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF('p', 'mm', 'a4');
-    const W = 210, H = 297;
-    const ML = 14, MR = 14; // margins
-    const CW = W - ML - MR; // content width
-
-    // ── COLOUR PALETTE ──
-    const DARK_GREEN   = [27, 58, 26];
-    const MID_GREEN    = [45, 92, 44];
-    const LIGHT_GREEN  = [240, 252, 240];
-    const ACCENT_GOLD  = [200, 168, 75];
-    const CREAM        = [245, 240, 232];
-    const WHITE        = [255, 255, 255];
-    const GREY_TEXT    = [90, 85, 78];
-    const DARK_TEXT    = [24, 21, 17];
-    const BORDER_GREY  = [210, 210, 210];
-    const ROW_ALT      = [250, 253, 250];
-
-    let y = 0;
-
-    // ════════════════════════════════
-    // HEADER — deep green band
-    // ════════════════════════════════
-    // Full green header
-    doc.setFillColor(...DARK_GREEN);
-    doc.rect(0, 0, W, 28, 'F');
-
-    // Subtle gold accent line at very top
-    doc.setFillColor(...ACCENT_GOLD);
-    doc.rect(0, 0, W, 1.2, 'F');
-
-    // Company name
-    doc.setTextColor(...WHITE);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(15);
-    doc.text('AUSHADHIYOG PRIVATE LIMITED', W / 2, 11, { align: 'center' });
-
-    // Subtitle
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
-    doc.setTextColor(220, 215, 190);
-    doc.text('Kisan Panjikaran Prapattra  |  Farmer Registration Form', W / 2, 18.5, { align: 'center' });
-
-    // Gold accent line at bottom of header
-    doc.setFillColor(...ACCENT_GOLD);
-    doc.rect(0, 26.5, W, 0.9, 'F');
-
-    y = 32;
-
-    // ── SECTION HEADER helper ──
-    function secHeader(title, yPos) {
-        doc.setFillColor(...DARK_GREEN);
-        doc.rect(ML, yPos, CW, 7, 'F');
-        doc.setFillColor(...ACCENT_GOLD);
-        doc.rect(ML, yPos, 2.5, 7, 'F');
-        doc.setTextColor(...WHITE);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8);
-        doc.text(title, ML + 5, yPos + 4.7);
-        doc.setTextColor(...DARK_TEXT);
-        return yPos + 7;
-    }
-
-    // ── FARMER ID STRIP — above Section 1 ──
-    doc.setFillColor(240, 252, 240);
-    doc.setDrawColor(...DARK_GREEN);
-    doc.setLineWidth(0.4);
-    doc.rect(ML, y, CW, 8, 'FD');
-    // left accent bar
-    doc.setFillColor(...ACCENT_GOLD);
-    doc.rect(ML, y, 2.5, 8, 'F');
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
-    doc.setTextColor(...DARK_GREEN);
-    doc.text("Farmer's ID - ", ML + 6, y + 5.3);
-    // measure text width to position ID value right after label
-    const labelW = doc.getTextWidth("Farmer's ID - ");
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
-    doc.setTextColor(27, 58, 26);
-    doc.text(data.farmerId || '—', ML + 6 + labelW, y + 5.3);
-    y += 8 + 2;
-
-    // ── TWO-COLUMN ROW helper ──
-    function dataRow(label, value, x, yPos, labelW, cellW, rowH = 6, isAlt = false) {
-        if (isAlt) { doc.setFillColor(...ROW_ALT); doc.rect(x, yPos, cellW, rowH, 'F'); }
-        doc.setDrawColor(...BORDER_GREY);
-        doc.setLineWidth(0.25);
-        doc.rect(x, yPos, cellW, rowH);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8);
-        doc.setTextColor(...GREY_TEXT);
-        doc.text(label, x + 2, yPos + 4.7);
-        doc.setFont('helvetica', 'normal');
-        doc.setTextColor(...DARK_TEXT);
-        const maxW = cellW - labelW - 3;
-        const txt = doc.splitTextToSize(String(value || '—'), maxW);
-        doc.text(txt[0] || '', x + labelW + 2, yPos + 4.7);
-    }
-
-    // ── PLAIN INFO ROW ──
-    function infoLine(label, value, x, yPos, labelW) {
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...GREY_TEXT);
-        doc.text(label, x, yPos);
-        doc.setFont('helvetica', 'normal'); doc.setTextColor(...DARK_TEXT);
-        doc.text(String(value || '—'), x + labelW, yPos);
-    }
-
-    // ════════════════════════════════
-    // SECTION 1 — Personal Information
-    // ════════════════════════════════
-    y = secHeader('1. Vyaktigat Jaankaari (Personal Information)', y);
-
-    // Photo: drawn INSIDE section 1, top-right
-    const photoW = 28, photoH = 34;
-    const photoX = W - MR - photoW;
-    const photoY = y + 3;
-    const photoRightX = photoX - 5;
-    const s1CW = photoRightX - ML;
-
-    if (data.photo) {
-        try {
-            doc.setDrawColor(...DARK_GREEN);
-            doc.setLineWidth(0.3);
-            doc.rect(photoX - 1, photoY - 1, photoW + 2, photoH + 2);
-            doc.addImage(data.photo, 'JPEG', photoX, photoY, photoW, photoH, undefined, 'FAST');
-        } catch (e) { console.error('Photo:', e); }
-    } else {
-        doc.setFillColor(...CREAM);
-        doc.setDrawColor(...DARK_GREEN);
-        doc.setLineWidth(0.3);
-        doc.rect(photoX, photoY, photoW, photoH, 'FD');
-        doc.setFontSize(6.5); doc.setTextColor(...GREY_TEXT);
-        doc.text('PHOTO', photoX + photoW / 2, photoY + photoH / 2, { align: 'center' });
-    }
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(6); doc.setTextColor(...GREY_TEXT);
-    doc.text('Passport Size Photo', photoX + photoW / 2, photoY + photoH + 4, { align: 'center' });
-
-    const rowH = 7.5;
-    // Name
-    doc.setFillColor(...ROW_ALT); doc.rect(ML, y, s1CW, rowH, 'F');
-    doc.setDrawColor(...BORDER_GREY); doc.setLineWidth(0.25); doc.rect(ML, y, s1CW, rowH);
-    infoLine('Poora Naam:', data.fullName, ML + 2, y + 5, 28); y += rowH;
-
-    // Father
-    doc.rect(ML, y, s1CW, rowH);
-    infoLine('Pita/Pati ka Naam:', data.fatherName, ML + 2, y + 5, 38); y += rowH;
-
-    // DOB + Age
-    doc.setFillColor(...ROW_ALT); doc.rect(ML, y, s1CW, rowH, 'F');
-    doc.rect(ML, y, s1CW, rowH);
-    infoLine('Janm Tithi:', data.dob, ML + 2, y + 5, 24);
-    infoLine('Aayu:', (data.age || '—') + ' varsh', ML + 2 + 68, y + 5, 14); y += rowH;
-
-    // Gender + Mobile
-    doc.rect(ML, y, s1CW, rowH);
-    infoLine('Ling:', data.gender, ML + 2, y + 5, 14);
-    infoLine('Mobile:', data.phone, ML + 2 + 50, y + 5, 17); y += rowH;
-
-    y = Math.max(y, photoY + photoH + 6) + 2;
-
-    // ════════════════════════════════
-    // SECTION 2 — Address
-    // ════════════════════════════════
-    y = secHeader('2. Pata Vivaran (Address Details)', y);
-    const half = CW / 2;
-
-    dataRow('Rajya:', data.state, ML, y, 16, half, rowH, false);
-    dataRow('Jila:', data.district, ML + half, y, 13, half, rowH, false); y += rowH;
-
-    dataRow('Prakhanda:', data.block, ML, y, 22, half, rowH, true);
-    dataRow('Panchayat:', data.panchayat, ML + half, y, 24, half, rowH, true); y += rowH;
-
-    dataRow('Gram:', data.village, ML, y, 14, half, rowH, false);
-    dataRow('Pin Code:', data.pincode, ML + half, y, 20, half, rowH, false); y += rowH + 2;
-
-    // ════════════════════════════════
-    // SECTION 3 — Land Details
-    // ════════════════════════════════
-    y = secHeader('3. Bhoomi Vivaran (Land Details)', y);
-    const t = CW / 3;
-
-    // Table header row
-    doc.setFillColor(...MID_GREEN);
-    doc.rect(ML, y, CW, 6.5, 'F');
-    doc.setTextColor(...WHITE);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5);
-    doc.text('Bhoomi Prakar', ML + 2, y + 4.3);
-    doc.text('Kshetra (Acre)', ML + t + 2, y + 4.3);
-    doc.text('Swamitva', ML + t * 2 + 2, y + 4.3);
-    doc.setDrawColor(...DARK_GREEN); doc.setLineWidth(0.3);
-    doc.rect(ML, y, CW, 6.5); y += 6.5;
-
-    doc.setTextColor(...DARK_TEXT);
-    [
-        ['Sinchai (Irrigated)', String(data.irrigatedArea), String(data.irrigatedOwnership || '—')],
-        ['Asinchai (Unirrigated)', String(data.unirrigatedArea), String(data.unirrigatedOwnership || '—')]
-    ].forEach((r, i) => {
-        if (i % 2 === 0) { doc.setFillColor(...ROW_ALT); doc.rect(ML, y, CW, rowH, 'F'); }
-        doc.setDrawColor(...BORDER_GREY); doc.setLineWidth(0.25); doc.rect(ML, y, CW, rowH);
-        doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
-        doc.text(r[0], ML + 2, y + 4.7); doc.text(r[1], ML + t + 2, y + 4.7); doc.text(r[2], ML + t * 2 + 2, y + 4.7);
-        y += rowH;
-    }); y += 2;
-
-    // ════════════════════════════════
-    // SECTION 4 — SHG/FPO
-    // ════════════════════════════════
-    y = secHeader('4. Samuh / Sangathan Judav (SHG/FPO)', y);
-    doc.setFillColor(...ROW_ALT); doc.rect(ML, y, CW, rowH, 'F');
-    doc.setDrawColor(...BORDER_GREY); doc.setLineWidth(0.25); doc.rect(ML, y, CW, rowH);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...GREY_TEXT);
-    doc.text('SHG/FPO Sadasya:', ML + 2, y + 4.7);
-    doc.setFont('helvetica', 'normal'); doc.setTextColor(...DARK_TEXT);
-    const shgVal = data.shgMember + (data.shgMember === 'हाँ' && data.shgName ? ' — ' + data.shgName : '');
-    doc.text(shgVal, ML + 38, y + 4.7);
-    y += rowH + 2;
-
-    // ════════════════════════════════
-    // SECTION 5 — Crops
-    // ════════════════════════════════
-    y = secHeader('5. Prastaavit Fasal Vivaran (Crop Details)', y);
-    const c1 = ML, c2 = ML + 70, c3 = ML + 120;
-
-    // Table header
-    doc.setFillColor(...MID_GREEN);
-    doc.rect(ML, y, CW, 6.5, 'F');
-    doc.setTextColor(...WHITE);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5);
-    doc.text('Fasal ka Naam', c1 + 2, y + 4.3);
-    doc.text('Buwai Maah', c2 + 2, y + 4.3);
-    doc.text('Katai Maah', c3 + 2, y + 4.3);
-    doc.setDrawColor(...DARK_GREEN); doc.setLineWidth(0.3); doc.rect(ML, y, CW, 6.5); y += 6.5;
-
-    doc.setTextColor(...DARK_TEXT);
-    const crops = data.crops.length ? data.crops : [{ name: '', sowingMonth: '', harvestMonth: '' }];
-    crops.forEach((crop, i) => {
-        if (i % 2 === 0) { doc.setFillColor(...ROW_ALT); doc.rect(ML, y, CW, rowH, 'F'); }
-        doc.setDrawColor(...BORDER_GREY); doc.setLineWidth(0.25); doc.rect(ML, y, CW, rowH);
-        doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
-        doc.text((i + 1) + '. ' + (crop.name || ''), c1 + 2, y + 4.7);
-        doc.text(crop.sowingMonth || '', c2 + 2, y + 4.7);
-        doc.text(crop.harvestMonth || '', c3 + 2, y + 4.7);
-        y += rowH;
-    }); y += 2;
-
-    // ════════════════════════════════
-    // SECTION 6 — Previous Experience
-    // ════════════════════════════════
-    y = secHeader('6. Poorv Anubhav (Previous Experience)', y);
-    doc.setFillColor(...ROW_ALT); doc.rect(ML, y, CW, rowH, 'F');
-    doc.setDrawColor(...BORDER_GREY); doc.setLineWidth(0.25); doc.rect(ML, y, CW, rowH);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...GREY_TEXT);
-    doc.text('Kya aapne pehle Aushadhiya Fasal ugaai hai?', ML + 2, y + 4.7);
-    doc.setFont('helvetica', 'normal'); doc.setTextColor(...DARK_TEXT);
-    doc.text(data.previousMedicinal || '—', ML + 83, y + 4.7);
-    y += rowH;
-    if (data.previousMedicinal === 'हाँ' && data.prevExpDescription) {
-        const lines = doc.splitTextToSize(data.prevExpDescription, CW - 6);
-        const h = lines.length * 4 + 6;
-        doc.setFillColor(...LIGHT_GREEN);
-        doc.rect(ML, y, CW, h, 'F');
-        doc.setDrawColor(...BORDER_GREY); doc.rect(ML, y, CW, h);
-        doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(...DARK_TEXT);
-        doc.text(lines, ML + 3, y + 4.5);
-        y += h;
-    }
-    y += 2;
-
-    // ════════════════════════════════
-    // SECTION 7 — Terms & Conditions
-    // ════════════════════════════════
-    y = secHeader('7. Niyam Evam Shartein (Terms & Conditions)', y);
-    const termsText = 'Main yah ghoshit karta/karti hun ki di gayi sabhi jaankaari satya hai. Main company ke nirdeshanusar kheti karunga/karungi aur gunvatta maankon ka paalan karunga/karungi. Utpaadit Aushadhiya Fasal ko prathamikta se company ko bechunga/bechungi. Yadi koi jaankaari galat payi jaati hai, to panjikaran nirasht kiya ja sakta hai.';
-    const tLines = doc.splitTextToSize(termsText, CW - 14);
-    const tH = tLines.length * 4.8 + 8;
-    doc.setFillColor(248, 254, 248);
-    doc.setDrawColor(...MID_GREEN);
-    doc.setLineWidth(0.5);
-    doc.rect(ML, y, CW, tH, 'FD');
-    // Left accent
-    doc.setFillColor(...MID_GREEN);
-    doc.rect(ML, y, 2, tH, 'F');
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...GREY_TEXT);
-    doc.text(tLines, ML + 5, y + 5);
-    y += tH + 3;
-
-    // ════════════════════════════════
-    // SECTION 8 — Signatures
-    // ════════════════════════════════
-    y = secHeader('8. Hastaakshar (Signatures)', y);
-    y += 4;
-    const sigW = (CW - 8) / 2;
-    const sigH = 38; // increased height to fill page
-
-    doc.setFillColor(...LIGHT_GREEN);
-    doc.setDrawColor(...MID_GREEN);
-    doc.setLineWidth(0.4);
-    doc.roundedRect(ML, y, sigW, sigH, 1.5, 1.5, 'FD');
-    doc.roundedRect(ML + sigW + 8, y, sigW, sigH, 1.5, 1.5, 'FD');
-
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...GREY_TEXT);
-    doc.text('Naam: ' + data.fullName, ML + 3, y + sigH - 8);
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(7);
-    doc.setDrawColor(...ACCENT_GOLD); doc.setLineWidth(0.5);
-    doc.line(ML + sigW * 0.15, y + sigH - 11, ML + sigW * 0.85, y + sigH - 11);
-    doc.line(ML + sigW + 8 + sigW * 0.15, y + sigH - 11, ML + sigW + 8 + sigW * 0.85, y + sigH - 11);
-
-    doc.setTextColor(...GREY_TEXT);
-    doc.text('Kisan Hastaakshar / Angutha Nishan', ML + sigW / 2, y + sigH + 5, { align: 'center' });
-    doc.text('Company Pratinidhi', ML + sigW + 8 + sigW / 2, y + sigH + 5, { align: 'center' });
-
-    // ════════════════════════════════
-    // FOOTER BAND — pinned to bottom of A4
-    // ════════════════════════════════
-    doc.setFillColor(...DARK_GREEN);
-    doc.rect(0, H - 10, W, 10, 'F');
-    doc.setFillColor(...ACCENT_GOLD);
-    doc.rect(0, H - 0.8, W, 0.8, 'F');
-    doc.setTextColor(...WHITE);
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(6.5);
-    doc.text('Submitted: ' + data.submittedAt + '   |   Reg No: ' + data.regNumber, W / 2, H - 3.8, { align: 'center' });
-
-    // ════════════════════════════════
-    // PAGE 2 — Terms & Conditions
-    // ════════════════════════════════
-    doc.addPage();
-    let y2 = 0;
-
-    // Page 2 Header
-    doc.setFillColor(...DARK_GREEN);
-    doc.rect(0, 0, W, 28, 'F');
-    doc.setFillColor(...ACCENT_GOLD);
-    doc.rect(0, 0, W, 1.2, 'F');
-    doc.setTextColor(...WHITE);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(15);
-    doc.text('AUSHADHIYOG PRIVATE LIMITED', W / 2, 11, { align: 'center' });
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
-    doc.setTextColor(220, 215, 190);
-    doc.text('Terms & Conditions  |  Niyam Evam Shartein', W / 2, 18.5, { align: 'center' });
-    doc.setFillColor(...ACCENT_GOLD);
-    doc.rect(0, 26.5, W, 0.9, 'F');
-    y2 = 34;
-
-    // Page heading
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(13);
-    doc.setTextColor(...DARK_GREEN);
-    doc.text('Terms & Condition', W / 2, y2, { align: 'center' });
-    y2 += 7;
-
-    // Company sub-heading
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
-    doc.setTextColor(...MID_GREEN);
-    doc.text('Aushadhiyog Pvt. Ltd.', W / 2, y2, { align: 'center' });
-    y2 += 8;
-
-    // Gold divider
-    doc.setDrawColor(...ACCENT_GOLD);
-    doc.setLineWidth(0.7);
-    doc.line(ML, y2, W - MR, y2);
-    y2 += 6;
-
-    // T&C numbered clauses
-    const clauses = [
-        { num: '1.', head: 'Panjikaran (Registration):', body: 'Kisan dvara di gayi jaankari sahi honi chahiye; galat paye jane par panjikaran radd kiya ja sakta hai.' },
-        { num: '2.', head: 'Kheti (Farming):', body: 'Kisan company ke takneeki margadarshan ka paalan karne ka prayas karega; antim nirnay kisan ka hoga.' },
-        { num: '3.', head: 'Gunvatta (Quality):', body: 'Utpad nirdharit gunvatta maankon ke anusar hona chahiye; anyatha company khareed se inkaar kar sakti hai.' },
-        { num: '4.', head: 'Khareed evam Mulya (Purchase & Price):', body: 'Khareed aur mulya parasparik sahemati va baazar sthiti ke anusar tay honge.' },
-        { num: '5.', head: 'Bhugtan (Payment):', body: 'Svikrit utpad ka bhugtan nirdharit samay mein bank transfer se kiya jaega.' },
-        { num: '6.', head: 'Data Upyog (Data Usage):', body: 'Kisan ki jaankari keval vyavsayik uddeshyon ke liye upyog hogi; bina anumati andhikarit saajha nahi kiya jaega.' },
-        { num: '7.', head: 'Jokhim (Risk):', body: 'Kheti se jude praakritik jokhim (mausam, keet aadi) kisan ke honge.' },
-        { num: '8.', head: 'Samaapti (Termination):', body: 'Koi bhi paksha poorva soochna dekar samjhauta samaapt kar sakta hai.' },
-        { num: '9.', head: 'Vivaad (Dispute):', body: 'Vivaad ka samadhan aapasi sahemati se, anyatha sthaniya nyaayaalay mein hoga.' },
-    ];
-
-    clauses.forEach((c, i) => {
-        const isAlt = i % 2 === 0;
-        if (isAlt) { doc.setFillColor(...ROW_ALT); }
-        else { doc.setFillColor(...WHITE); }
-
-        // Measure height
-        const bodyLines = doc.splitTextToSize(c.body, CW - 28);
-        const rowHeight = bodyLines.length * 4.5 + 9;
-
-        doc.rect(ML, y2, CW, rowHeight, 'F');
-        doc.setDrawColor(...BORDER_GREY);
-        doc.setLineWidth(0.2);
-        doc.rect(ML, y2, CW, rowHeight);
-
-        // Number
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9);
-        doc.setTextColor(...DARK_GREEN);
-        doc.text(c.num, ML + 2.5, y2 + 6);
-
-        // Heading
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8.5);
-        doc.setTextColor(...MID_GREEN);
-        doc.text(c.head, ML + 9, y2 + 6);
-
-        // Body text
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8);
-        doc.setTextColor(...DARK_TEXT);
-        doc.text(bodyLines, ML + 9, y2 + 11.5);
-
-        y2 += rowHeight;
-    });
-
-    y2 += 6;
-
-    // Gold divider before declaration
-    doc.setDrawColor(...ACCENT_GOLD);
-    doc.setLineWidth(0.5);
-    doc.line(ML, y2, W - MR, y2);
-    y2 += 6;
-
-    // Declaration heading
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
-    doc.setTextColor(...DARK_GREEN);
-    doc.text('Ghoshana (Declaration):', ML, y2);
-    y2 += 6;
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
-    doc.setTextColor(...DARK_TEXT);
-    doc.text('Main uprokt niyam evam sharton ko padhkar sahmat hun.', ML, y2);
-    y2 += 10;
-
-    // Signature line
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8.5);
-    doc.setTextColor(...GREY_TEXT);
-    doc.text('Kisan Hastaakshar: _______________________', ML, y2);
-    doc.text('Tithi: ___/___/_______', ML + 110, y2);
-
-    // Page 2 footer band
-    doc.setFillColor(...DARK_GREEN);
-    doc.rect(0, H - 10, W, 10, 'F');
-    doc.setFillColor(...ACCENT_GOLD);
-    doc.rect(0, H - 0.8, W, 0.8, 'F');
-    doc.setTextColor(...WHITE);
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(6.5);
-    doc.text('Aushadhiyog Pvt. Ltd.  |  Reg No: ' + data.regNumber, W / 2, H - 3.8, { align: 'center' });
-
+    const W = 210, H = 297, ML = 17, MR = 17, CW = W - ML - MR;
+    const GREEN = [27, 58, 26], MID = [45, 92, 44], GOLD = [200, 168, 75], TEXT = [35, 31, 25], GREY = [90, 85, 78], BORDER = [185, 185, 185], PALE = [248, 250, 246];
+    const photoType = data.photo && data.photo.startsWith('data:image/png') ? 'PNG' : 'JPEG';
+    const text = (v) => String(v || '—');
+    const section = (title, y) => { doc.setFillColor(...GREEN); doc.rect(ML, y, CW, 7, 'F'); doc.setFillColor(...GOLD); doc.rect(ML, y, 2.5, 7, 'F'); doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.text(title, ML + 5, y + 4.7); return y + 9; };
+    const line = (label, value, x, y, width) => { doc.setFont('helvetica','bold'); doc.setFontSize(7.8); doc.setTextColor(...GREY); doc.text(label, x, y); doc.setFont('helvetica','normal'); doc.setTextColor(...TEXT); const val = doc.splitTextToSize(text(value), width - 30); doc.text(val[0] || '—', x + 30, y); };
+    const twoCol = (l1, v1, l2, v2, y) => { const half = CW/2; doc.setDrawColor(...BORDER); doc.setLineWidth(.25); doc.rect(ML,y,half,7); doc.rect(ML+half,y,half,7); line(l1,v1,ML+2,y+4.7,half-4); line(l2,v2,ML+half+2,y+4.7,half-4); return y+7; };
+    const tableHeader = (cols, widths, y) => { doc.setFillColor(...MID); doc.rect(ML,y,CW,7,'F'); doc.setFont('helvetica','bold'); doc.setFontSize(7.2); doc.setTextColor(255,255,255); let x=ML; cols.forEach((c,i)=>{ doc.text(c,x+2,y+4.7); x+=widths[i]; }); return y+7; };
+    const tableRow = (vals, widths, y, alt=true, h=7) => { if(alt){doc.setFillColor(...PALE);doc.rect(ML,y,CW,h,'F');} doc.setDrawColor(...BORDER);doc.setLineWidth(.25);let x=ML; vals.forEach((v,i)=>{doc.rect(x,y,widths[i],h);doc.setFont('helvetica','normal');doc.setFontSize(7.3);doc.setTextColor(...TEXT);doc.text(doc.splitTextToSize(text(v),widths[i]-4)[0]||'—',x+2,y+4.7);x+=widths[i];}); return y+h; };
+    // Page 1 header closely follows the supplied registration form.
+    doc.setFillColor(255,255,255); doc.rect(0,0,W,H,'F');
+    if (data.photo) { try { doc.addImage(data.photo, photoType, 160, 9, 30, 36, undefined, 'FAST'); } catch(e) {} }
+    doc.setFont('helvetica','bold'); doc.setTextColor(...GREEN); doc.setFontSize(13); doc.text('VASUDHA AUSHADH', ML, 15); doc.setFont('helvetica','normal'); doc.setFontSize(7.5); doc.text('(Krishi Udyamita Ikai)', ML, 20); doc.text('Sanchalak Sanstha: Aushadhiyog Pvt. Ltd.', ML, 25); doc.text('Website: www.aushadhiyog.com', ML, 30); doc.text('Sampark: 7004070520', ML, 35);
+    doc.setFont('helvetica','bold'); doc.setFontSize(16); doc.setTextColor(...TEXT); doc.text('SANGRAHAK PANJIKARAN PRAपत्र', W/2, 49, {align:'center'}); doc.setFontSize(8); doc.text('(Prakritik roop se ugne wale aushadhiya paudhon evam gair-kashth van utpaadon ke sankalan hetu)', W/2, 55, {align:'center'});
+    doc.setFont('helvetica','normal'); doc.setFontSize(7.2); doc.setTextColor(...GREY); doc.text('Pariyोजना ka uddeshya: prakritik roop se uplabdh aushadhiya paudhon evam anya gair-kashth van utpaadon ke satat sangrah, prasanskaran tatha vipanan se parivaron ko aajeevika ke avsar dena.', ML, 64, {maxWidth:CW-4});
+    let y=76; y=twoCol('Panjikaran Sankhya:',data.regNumber,'Panjikaran Dinank:',data.registrationDate || data.submittedAt.split(',')[0],y); y+=4;
+    y=section('1. SANGRAHAK KA VYAKTIGAT VIVARAN',y); y=twoCol('Aavedak ka Naam:',data.fullName,'Gram:',data.village,y); y=twoCol('Pita/Pati ka Naam:',data.fatherName,'Panchayat:',data.panchayat,y); y=twoCol('Aayu:',data.age+' varsh','Prakhand:',data.block,y); y=twoCol('Ling:',data.gender,'Jila:',data.district,y); y=twoCol('Mobile Number:',data.phone,'Rajya:',data.state,y); y+=5;
+    y=section('2. SAMAJIK EVAM AARTHIK VIVARAN',y); y=twoCol('Samajik Shreni:',data.socialCategory,'Parivar Sadasya:',data.familyMembers,y); y=twoCol('Mukhya Aajeevika:',data.livelihood,'SHG se Juda:',data.shgMember,y); y+=5;
+    y=section('3. PRAKRITIK AUSHADHIYA UTPAAD SANGRAH',y); y=twoCol('Prakritik Paudhe Sangrah:',data.collectNatural,'Pramukh Kshetra:',data.collectionArea,y); y+=2;
+    const widths=[10,43,38,35,28,22]; y=tableHeader(['Kram','Utpaad ka Naam','Utpaad ka Prakar','Uplabdhata Ritu/Maas','Sukha/Kachcha','Maatra kg'],widths,y); const rows=data.products.filter(p=>p.name||p.type||p.season||p.quantity); for(let i=0;i<5;i++){const p=rows[i]||{}; y=tableRow([String(i+1),p.name,p.type,p.season,p.form,p.quantity],widths,y,i%2===0,7);}
+    // Page 2
+    doc.addPage(); doc.setFillColor(255,255,255); doc.rect(0,0,W,H,'F'); doc.setFont('helvetica','bold'); doc.setTextColor(...GREEN); doc.setFontSize(11); doc.text('SANGRAHAK PANJIKARAN PRAपत्र — Jari', ML, 16); doc.setDrawColor(...GOLD); doc.line(ML,20,W-MR,20); y=29;
+    y=section('3. PRAKRITIK UTPAAD SANGRAH — AAGE',y); y=twoCol('Pramukh Bhaag:',data.productParts.join(', '),'Anumanit Maatra:',data.estimatedQuantity,y); y=twoCol('Uplabdh Avadhi/Mausam:',data.collectionSeason,'Vartaman Kharidar:',data.currentBuyer,y); y=twoCol('Safai/Sukhai/Chhantai:',data.processingAbility,'', '',y); y+=5;
+    y=section('4. PARIYOJNA SE APEKSHIT SAHYOG',y); doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(...TEXT); doc.text('Aapko kis prakaar ki sahayata chahiye?',ML,y); y+=6; const support=[...data.support]; if(data.assistanceOther) support.push('Anya: '+data.assistanceOther); support.forEach((s,i)=>{ doc.setDrawColor(...BORDER); doc.rect(ML,y,CW,7); doc.setFontSize(7.5); doc.text('☐ '+s,ML+3,y+4.7); y+=7; }); y+=7;
+    y=section('7. AAVEDAK KI GHOSHNA',y); const declaration='Main ghoshana karta/karti hoon ki is prapatra mein di gayi jaankari meri jaankari ke anusaar satya hai. Main prakritik roop se uplabdh aushadhiya paudhon evam gair-kashth van utpaadon ka sangrah paryavaran sanrakshan, jaiv vividhta tatha lagu kanoonon evam sthaniya niyamon ka paalan karte hue karunga/karoongi. Main durlabh evam sanrakshit prajatiyon ke avaidh sangrah, anavashyak kataai tatha prakritik sansadhanon ko nuksan pahunchane wali gatividhiyon mein bhaag nahi loonga/loongi. Main Vasudha Aushadh ke madhyam se prashikshan, sangrah, prasanskaran evam vipanan sambandhi suvidhaon ka laabh lene ke liye sahmat hoon.'; doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(...TEXT); const declLines=doc.splitTextToSize(declaration,CW); doc.text(declLines,ML,y); y+=declLines.length*4.4+10;
+    line('Aavedak Hastakshar/Angootha:',data.applicantSignature,ML,y,CW/2); line('Sthan:',data.place,ML+CW/2,y,CW/2); y+=10; line('Dinank:',data.declarationDate,ML,y,CW/2); y+=20; line('Sarvekshak ke Hastakshar:',data.surveyorSignature,ML,y,CW/2); line('Adhikrit Pratinidhi, Vasudha Aushadh','Aushadhiyog Pvt. Ltd.',ML+CW/2,y,CW/2);
+    doc.setFillColor(...GREEN); doc.rect(0,H-9,W,9,'F'); doc.setTextColor(255,255,255); doc.setFontSize(6.5); doc.text('Aushadhiyog Pvt. Ltd. | Registration No: '+data.regNumber,W/2,H-3.5,{align:'center'});
     return doc.output('blob');
 }
 
@@ -1138,7 +659,7 @@ async function downloadPDFPreview() {
         const url = URL.createObjectURL(pdfBlob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `Kisan_Registration_${formData.regNumber}.pdf`;
+        a.download = `Sangrahak_Registration_${formData.regNumber}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
     } catch (e) {
@@ -1150,33 +671,23 @@ async function downloadPDFPreview() {
 // SEND TO TELEGRAM
 // ==========================================
 async function sendPDFToTelegram(pdfBlob, data) {
-    const fileName = `Kisan_Registration_${data.regNumber}.pdf`;
+    const fileName = `Sangrahak_Registration_${data.regNumber}.pdf`;
     const formData = new FormData();
     formData.append('chat_id', CONFIG.telegramChatId);
     formData.append('document', pdfBlob, fileName);
-    formData.append('caption',
-        `🌱 *Naya Kisan Panjikaran*\n` +
-        `━━━━━━━━━━━━━━━━━━━━\n` +
-        `🪪 *Farmer's ID:* ${data.farmerId || '—'}\n` +
-        `👤 *Naam:* ${data.fullName}\n` +
-        `📱 *Mobile:* ${data.phone}\n` +
-        `📍 *Sthan:* ${data.district}, ${data.state}\n` +
-        `🌾 *Bhoomi:* Sinchai: ${data.irrigatedArea} Acre | Asinchai: ${data.unirrigatedArea} Acre\n` +
-        `🌿 *Fasalein:* ${data.crops.map(c => c.name).join(', ')}\n` +
-        `🆔 *Reg No:* ${data.regNumber}\n` +
-        `⏰ *Samay:* ${data.submittedAt}`
-    );
+    formData.append('caption', `🌿 *Naya Sangrahak Panjikaran*
+━━━━━━━━━━━━━━━━━━━━
+🪪 *Reg No:* ${data.regNumber}
+👤 *Naam:* ${data.fullName}
+📱 *Mobile:* ${data.phone}
+📍 *Sthan:* ${data.district}, ${data.state}
+🌱 *Collection Area:* ${data.collectionArea}
+📦 *Products:* ${data.products.filter(p => p.name).map(p => p.name).join(', ') || '—'}
+⏰ *Samay:* ${data.submittedAt}`);
     formData.append('parse_mode', 'Markdown');
-
-    const response = await fetch(`https://api.telegram.org/bot${CONFIG.telegramBotToken}/sendDocument`, {
-        method: 'POST',
-        body: formData
-    });
+    const response = await fetch(`https://api.telegram.org/bot${CONFIG.telegramBotToken}/sendDocument`, { method: 'POST', body: formData });
     const result = await response.json();
-    if (!result.ok) {
-        console.error('Telegram error:', result);
-        showNotification('Telegram notification fail hua, lekin form jama ho gaya', 'info');
-    }
+    if (!result.ok) { console.error('Telegram error:', result); showNotification('Telegram notification fail hua, lekin form jama ho gaya', 'info'); }
 }
 
 // ==========================================
