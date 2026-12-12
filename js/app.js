@@ -2,8 +2,6 @@
 // CONFIGURATION
 // ==========================================
 const CONFIG = {
-    telegramBotToken: '8596686665:AAHV4SsdwMmXxrLCzOfUUpg4H48DFvTiQIg',
-    telegramChatId: '-1003840610447',
     // ⬇️ APNA SUPABASE URL AUR KEY YAHAN DALO
     supabaseUrl: 'https://yswvzollytzwfrzqodbp.supabase.co',
     supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlzd3Z6b2xseXR6d2ZyenFvZGJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxNDI5NTAsImV4cCI6MjA5MzcxODk1MH0.f3ub9mzW0RX-KtXEDJcHuvlId03yeYL9NDf1rn67aAQ'
@@ -668,29 +666,13 @@ async function downloadPDFPreview() {
 }
 
 // ==========================================
-// SEND TO TELEGRAM
-// ==========================================
-async function sendPDFToTelegram(pdfBlob, data) {
-    const fileName = `Sangrahak_Registration_${data.regNumber}.pdf`;
-    const formData = new FormData();
-    formData.append('chat_id', CONFIG.telegramChatId);
-    formData.append('document', pdfBlob, fileName);
-    formData.append('caption', `🌿 *Naya Sangrahak Panjikaran*
-━━━━━━━━━━━━━━━━━━━━
-🪪 *Reg No:* ${data.regNumber}
-👤 *Naam:* ${data.fullName}
-📱 *Mobile:* ${data.phone}
-📍 *Sthan:* ${data.district}, ${data.state}
-🌱 *Collection Area:* ${data.collectionArea}
-📦 *Products:* ${data.products.filter(p => p.name).map(p => p.name).join(', ') || '—'}
-⏰ *Samay:* ${data.submittedAt}`);
-    formData.append('parse_mode', 'Markdown');
-    const response = await fetch(`https://api.telegram.org/bot${CONFIG.telegramBotToken}/sendDocument`, { method: 'POST', body: formData });
-    const result = await response.json();
-    if (!result.ok) { console.error('Telegram error:', result); showNotification('Telegram notification fail hua, lekin form jama ho gaya', 'info'); }
+// Secure delivery is intentionally disabled: browser-side Telegram credentials
+// exposed registration PDFs and personal data. Configure a server-side endpoint
+// with secrets stored outside this public repository before re-enabling delivery.
+async function sendPDFToTelegram() {
+    throw new Error('Registration delivery is temporarily unavailable. Please contact the site administrator; no submission was sent.');
 }
 
-// ==========================================
 // NOTIFICATION
 // ==========================================
 function showNotification(message, type = 'info') {
