@@ -123,7 +123,7 @@ function loadDraft() {
             const prevBox = document.getElementById('prevExpDetails');
             if (prevBox) prevBox.style.display = prevSel.value === 'हाँ' ? 'block' : 'none';
         }
-        showNotification('📝 Draft restored', 'info');
+        showNotification(formText('📝 ड्राफ्ट पुनर्स्थापित किया गया', '📝 Draft restored'), 'info');
     } catch(e) {}
 }
 
