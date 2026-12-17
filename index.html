@@ -979,6 +979,57 @@ function switchModalTermsLang(lang) {
 
 // ── LANGUAGE SYSTEM ──
 if (typeof currentLang === 'undefined') { var currentLang = 'hi'; }
+const COLLECTOR_EN_TEXT = {
+    'चुनें':'Select', 'पुरुष':'Male', 'महिला':'Female', 'अन्य':'Other', 'हाँ':'Yes', 'नहीं':'No',
+    'अत्यंत पिछड़ा वर्ग (EBC)':'Extremely Backward Class (EBC)',
+    'अन्य पिछड़ा वर्ग (OBC)':'Other Backward Class (OBC)',
+    'अनुसूचित जनजाति (ST)':'Scheduled Tribe (ST)', 'अनुसूचित जाति (SC)':'Scheduled Caste (SC)',
+    'निजी भूमि':'Private land', 'सामुदायिक भूमि':'Community land', 'अन्य वैध एवं अनुमत क्षेत्र':'Other lawful and permitted area',
+    'सूखा':'Dried', 'कच्चा':'Raw', 'प्रशिक्षण आवश्यक':'Training required',
+    'क्रम':'No.', 'उत्पाद के नाम':'Product name', 'उत्पाद के प्रकार':'Product type',
+    'उपलब्धता ऋतु / मास':'Availability season / month', 'सूखा / कच्चा':'Dried / raw', 'मात्रा (kg)':'Quantity (kg)',
+    'संग्रह किए जाने वाले उत्पादों के प्रमुख भाग':'Main parts of collected products',
+    'पत्तियाँ':'Leaves', 'फूल':'Flowers', 'फल':'Fruit', 'बीज':'Seeds', 'जड़':'Root', 'छाल':'Bark', 'गोंद':'Gum/resin', 'कंद/अन्य':'Tuber/other',
+    'संग्रह की अनुमानित मात्रा':'Estimated collection quantity', 'संग्रह की उपलब्ध अवधि/मौसम':'Available collection period/season',
+    'वर्तमान में उत्पाद कहाँ बेचते हैं?':'Where do you currently sell the products?',
+    'क्या आप उत्पादों की सफाई, सुखाई एवं छंटाई कर सकते हैं?':'Can you clean, dry, and sort the products?',
+    'परियोजना से अपेक्षित सहयोग':'Project support required',
+    'आपको किस प्रकार की सहायता चाहिए? (एक या अधिक चुनें)':'What type of support do you need? (Select one or more)',
+    'औषधीय पौधों की पहचान संबंधी प्रशिक्षण':'Training in medicinal plant identification',
+    'वैज्ञानिक एवं सतत संग्रह प्रशिक्षण':'Scientific and sustainable collection training',
+    'सफाई, सुखाई, ग्रेडिंग एवं पैकेजिंग प्रशिक्षण':'Training in cleaning, drying, grading, and packaging',
+    'संग्रह केंद्र की सुविधा':'Access to a collection center', 'बाजार एवं खरीदारों से संपर्क':'Access to markets and buyers',
+    'उचित मूल्य पर उत्पाद बिक्री की सुविधा':'Support to sell products at fair prices',
+    'स्वरोजगार एवं आजीविका संबंधी मार्गदर्शन':'Self-employment and livelihood guidance', 'अन्य सहयोग':'Other support',
+    'किसान फोटो *':'Collector photo *',
+    'स्पष्ट फोटो अपलोड करें (अधिकतम 500KB)। यही फोटो PDF में संलग्न होगी।':'Upload a clear photo (maximum 500 KB). This photo will be attached to the PDF.',
+    'फोटो अपलोड करने के लिए क्लिक करें':'Click to upload a photo', 'JPG, PNG (अधिकतम 500KB)':'JPG, PNG (maximum 500 KB)',
+    'सहमति एवं घोषणा':'Consent and declaration',
+    'मैं निम्नलिखित शर्तों को पढ़कर एवं समझकर अपनी सहमति प्रदान करता/करती हूँ:':'I have read and understood the following terms and give my consent:',
+    'मेरे द्वारा पंजीकरण प्रपत्र में दी गई सभी जानकारी सही एवं सत्य है।':'All information provided by me in the registration form is correct and true.',
+    'मैं कंपनी द्वारा दिए गए तकनीकी मार्गदर्शन, संग्रह प्रक्रिया एवं निर्धारित निर्देशों का पालन करूंगा/करूंगी।':'I will follow the technical guidance, collection process, and instructions provided by the company.',
+    'मैं संकलित उत्पाद की निर्धारित गुणवत्ता, सफाई, ग्रेडिंग एवं अन्य गुणवत्ता मानकों का पालन करूंगा/करूंगी।':'I will follow the prescribed quality, cleanliness, grading, and other quality standards for collected products.',
+    'उत्पाद की खरीद, मात्रा, गुणवत्ता एवं मूल्य कंपनी और संग्रहकर्ता की पारस्परिक सहमति से तय होंगे।':'The purchase, quantity, quality, and price of products will be mutually agreed upon by the company and the collector.',
+    'कंपनी बाजार की मांग एवं खरीदारों की आवश्यकताओं का पूर्व आकलन करने के बाद ही संग्रह की निर्धारित मात्रा एवं संबंधित निर्देश जारी करेगी।':'The company will issue collection quantity limits and related instructions only after assessing market demand and buyer requirements in advance.',
+    'कंपनी द्वारा निर्धारित एवं स्वीकृत मात्रा से अधिक संकलन करने पर उसकी खरीद एवं भुगतान की जिम्मेदारी कंपनी की नहीं होगी, जब तक कि कंपनी द्वारा अतिरिक्त मात्रा की पूर्व स्वीकृति न दी गई हो।':'The company is not responsible for purchasing or paying for quantities collected beyond the amount it has specified and approved, unless it has approved the additional quantity in advance.',
+    'गुणवत्ता जांच एवं उत्पाद की स्वीकृति के बाद निर्धारित प्रक्रिया के अनुसार भुगतान बैंक माध्यम से किया जाएगा।':'After quality checks and product acceptance, payment will be made through a bank using the prescribed process.',
+    'संग्रहकर्ता की व्यक्तिगत एवं उत्पाद संबंधी जानकारी का उपयोग केवल पंजीकरण, संग्रह योजना, उत्पाद विवरण, गुणवत्ता प्रबंधन, ट्रेसेबिलिटी, खरीद एवं भुगतान संबंधी कार्यों के लिए किया जाएगा।':'The collector’s personal and product information will be used only for registration, collection planning, product records, quality management, traceability, procurement, and payment-related activities.',
+    'संग्रह के दौरान उत्पन्न प्राकृतिक जोखिम एवं व्यक्तिगत स्तर पर होने वाली हानि की जिम्मेदारी संग्रहकर्ता की होगी।':'The collector will be responsible for natural risks arising during collection and for any individual losses.',
+    'मैं कंपनी की पूर्व लिखित या अधिकृत स्वीकृति के बिना कंपनी की ओर से किसी उत्पाद की खरीद, मात्रा, मूल्य या भुगतान का आश्वासन किसी व्यक्ति अथवा खरीदार को नहीं दूंगा/दूंगी।':'Without the company’s prior written or authorized approval, I will not promise any person or buyer—on the company’s behalf—the purchase, quantity, price, or payment for any product.',
+    'मैंने उपरोक्त सभी शर्तों को पढ़ और समझ लिया है। मैं अपनी स्वेच्छा से इन शर्तों को स्वीकार करता/करती हूँ तथा इनके अनुसार कार्य करने के लिए सहमत हूँ। *':'I have read and understood all the above terms. I voluntarily accept them and agree to act accordingly. *',
+    'आवेदक के हस्ताक्षर/अंगूठे का निशान':'Applicant’s signature/thumb impression', 'स्थान':'Place', 'दिनांक':'Date', 'सर्वेक्षणकर्ता के हस्ताक्षर':'Surveyor’s signature',
+    '✓ जानकारी की समीक्षा करें':'✓ Review Information', 'कृपया नीचे अपनी सभी जानकारी की जांच करें। यदि कोई गलती हो तो Edit पर क्लिक करें।':'Please review all the information below. Click Edit if you find any errors.',
+    'अगला ►':'Next ►', 'पिछला':'Previous', 'पंजीकरण की पुष्टि करें':'Confirm Registration', 'जमा करें और समीक्षा करें':'Submit and Review',
+    'PDF डाउनलोड करें':'Download PDF', 'PDF डाउनलोड':'Download PDF', '4 सत्यापन एवं परियोजना से अपेक्षित सहयोग':'4 Verification & Project Support',
+    'पूरा नाम':'Full name', 'ग्राम का नाम':'Village name', 'नाम':'Name', 'पंचायत का नाम':'Panchayat name', 'आयु':'Age',
+    'प्रखंड का नाम':'Block name', 'जिले का नाम':'District name', '10 अंकों का मोबाइल नंबर':'10-digit mobile number',
+    'कार्यालय द्वारा भरा जाएगा':'To be filled by the office', 'संख्या':'Number', 'जैसे: कृषि, मजदूरी':'e.g. farming, wage work',
+    'उत्पाद':'Product', 'जैसे: जड़ी':'e.g. medicinal herb', 'माह / मौसम':'Month / season', 'कुल मात्रा':'Total quantity',
+    'अवधि / मौसम':'Period / season', 'बाजार / खरीदार':'Market / buyer', 'अन्य सहायता लिखें':'Describe other support',
+    'नाम / हस्ताक्षर':'Name / signature', 'हस्ताक्षर':'Signature', 'माह चुनें':'Select month',
+    'फसल का नाम *':'Crop name *', 'बुवाई माह *':'Sowing month *', 'अगला':'Next', 'पंजीकरण सफलतापूर्वक जमा हो गया!':'Registration submitted successfully!'
+};
+const collectorTextNodes = new WeakMap();
 function toggleLanguageButtons() {
     const checked = document.getElementById('termsCheckbox').checked;
     document.getElementById('hindiBtn').disabled = !checked;
@@ -992,15 +1043,17 @@ function setLanguage(lang) {
 function switchLang(lang) {
     currentLang = lang;
     applyLanguage(lang);
+    document.dispatchEvent(new CustomEvent('collector-language-changed', { detail: { lang } }));
     document.getElementById('headerHindi').classList.toggle('active', lang === 'hi');
     document.getElementById('headerEnglish').classList.toggle('active', lang === 'en');
-    // Sync step4 T&C with header language
     const hiDiv = document.getElementById('step4TermsHi');
     const enDiv = document.getElementById('step4TermsEn');
     if (hiDiv) hiDiv.style.display = lang === 'hi' ? 'block' : 'none';
     if (enDiv) enDiv.style.display = lang === 'en' ? 'block' : 'none';
 }
 function applyLanguage(lang) {
+    currentLang = lang;
+    if (typeof window !== 'undefined') window.currentLang = lang;
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-hi][data-en]').forEach(el => {
         if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
@@ -1010,10 +1063,36 @@ function applyLanguage(lang) {
             el.textContent = lang === 'hi' ? el.getAttribute('data-hi') : el.getAttribute('data-en');
         }
     });
-    const distEl = document.getElementById('districtSelect');
-    if (distEl && distEl.options[0]) {
-        distEl.options[0].text = lang === 'hi' ? 'पहले राज्य चुनें' : 'Select State First';
+    document.querySelectorAll('[placeholder]').forEach(el => {
+        if (!el.hasAttribute('data-hi-placeholder')) el.setAttribute('data-hi-placeholder', el.getAttribute('placeholder'));
+        const hi = el.getAttribute('data-hi-placeholder');
+        const en = el.getAttribute('data-en-placeholder') || COLLECTOR_EN_TEXT[hi] || hi;
+        el.placeholder = lang === 'hi' ? hi : en;
+    });
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent || parent.closest('[data-hi][data-en]') || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(parent.tagName)) continue;
+        const raw = node.nodeValue;
+        const trimmed = raw.trim();
+        if (!trimmed) continue;
+        if (!collectorTextNodes.has(node)) collectorTextNodes.set(node, trimmed);
+        const original = collectorTextNodes.get(node);
+        let translated = original;
+        if (original.includes(' / ')) {
+            const parts = original.split(' / ');
+            if (parts.length === 2) translated = lang === 'en' ? parts[1] : parts[0];
+        }
+        if (lang === 'en') translated = COLLECTOR_EN_TEXT[original] || translated;
+        const leading = raw.slice(0, raw.indexOf(trimmed));
+        const trailing = raw.slice(raw.indexOf(trimmed) + trimmed.length);
+        node.nodeValue = leading + translated + trailing;
     }
+    const distEl = document.getElementById('districtSelect');
+    if (distEl && distEl.options[0]) distEl.options[0].text = lang === 'hi' ? 'पहले राज्य चुनें' : 'Select State First';
+    if (typeof updateProgressPercent === 'function') updateProgressPercent();
+    if (document.getElementById('reviewStep')?.style.display === 'block' && typeof populateReviewPanel === 'function') populateReviewPanel();
 }
 
 // ── EMAIL HANDLER ──

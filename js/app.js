@@ -140,6 +140,11 @@ let photoDataUrl = null;
 // Track which steps user has visited — red dot only shows after interaction
 const stepTouched = { 1: false, 2: false, 3: false, 4: false };
 
+function formText(hindi, english) {
+    const lang = typeof window !== 'undefined' && window.currentLang ? window.currentLang : (typeof currentLang !== 'undefined' ? currentLang : 'hi');
+    return lang === 'hi' ? hindi : english;
+}
+
 // ==========================================
 // INITIALIZATION
 // ==========================================
@@ -169,7 +174,7 @@ function initializePhotoUpload() {
         const file = this.files[0];
         if (!file) return;
         if (file.size > 500 * 1024) {
-            showNotification('फोटो का आकार 500KB से अधिक नहीं होना चाहिए', 'error');
+            showNotification(formText('फोटो का आकार 500KB से अधिक नहीं होना चाहिए', 'Photo size must not exceed 500KB'), 'error');
             this.value = '';
             return;
         }
@@ -282,8 +287,8 @@ function initializeInlineValidation() {
                 el.parentElement.appendChild(errEl);
             }
             if (el.pattern && el.value.trim()) {
-                errEl.textContent = el.name === 'phone' ? 'Valid 10-digit number required' :
-                                    el.name === 'pincode' ? 'Valid 6-digit pin code required' : 'Invalid format';
+                errEl.textContent = el.name === 'phone' ? formText('10 अंकों का सही मोबाइल नंबर दर्ज करें', 'Valid 10-digit number required') :
+                                    el.name === 'pincode' ? formText('6 अंकों का सही पिन कोड दर्ज करें', 'Valid 6-digit pin code required') : formText('अमान्य प्रारूप', 'Invalid format');
             } else {
                 errEl.textContent = currentLang === 'hi' ? 'यह फील्ड आवश्यक है' : 'This field is required';
             }
@@ -374,7 +379,7 @@ function updateFormDisplay() {
 function openReviewMode() {
     // Validate first
     if (!validateAllSteps()) {
-        showNotification('कृपया सभी टैब के * आवश्यक फील्ड भरें', 'error');
+        showNotification(formText('कृपया सभी टैब के * आवश्यक फ़ील्ड भरें', 'Please complete all required (*) fields in every step'), 'error');
         for (let i = 1; i <= totalSteps; i++) {
             const stepEl = document.querySelector(`.form-step[data-step="${i}"]`);
             const inputs = stepEl.querySelectorAll('input[required], select[required], textarea[required]');
@@ -389,7 +394,7 @@ function openReviewMode() {
         return;
     }
     if (!photoDataUrl) {
-        showNotification('कृपया पासपोर्ट साइज फोटो अपलोड करें', 'error');
+        showNotification(formText('कृपया पासपोर्ट आकार का फोटो अपलोड करें', 'Please upload a passport-size photo'), 'error');
         return;
     }
 
@@ -417,12 +422,12 @@ function exitReviewMode() {
 async function confirmAndSubmit() {
     const btn = document.getElementById('confirmRegBtn');
     btn.disabled = true;
-    btn.innerHTML = '<span class="animate-spin inline-block mr-2">⏳</span> जमा हो रहा है...';
+    btn.innerHTML = `<span class="animate-spin inline-block mr-2">⏳</span> ${formText('जमा हो रहा है...', 'Submitting...')}`;
     try {
         const formData = collectFormData();
 
         // Generate Farmer ID using block name from form
-        btn.innerHTML = '<span class="animate-spin inline-block mr-2">⏳</span> Farmer ID बना रहे हैं...';
+        btn.innerHTML = `<span class="animate-spin inline-block mr-2">⏳</span> ${formText('पंजीकरण आईडी बनाई जा रही है...', 'Generating registration ID...')}`;
         const farmerId = await generateFarmerId(formData.block);
         formData.farmerId = farmerId;
 
@@ -432,11 +437,11 @@ async function confirmAndSubmit() {
 
         const pdfBlob = await generatePDF(formData);
         await sendPDFToTelegram(pdfBlob, formData);
-        showNotification('✅ पंजीकरण सफलतापूर्वक जमा हो गया!', 'success');
+        showNotification(formText('✅ पंजीकरण सफलतापूर्वक जमा हो गया!', '✅ Registration submitted successfully!'), 'success');
         setTimeout(() => { window.location.reload(); }, 2500);
     } catch (error) {
         console.error('Submission error:', error);
-        showNotification('❌ त्रुटि: ' + error.message, 'error');
+        showNotification(formText('❌ त्रुटि: ', '❌ Error: ') + error.message, 'error');
         btn.disabled = false;
         btn.innerHTML = currentLang === 'hi' ? '✅ पंजीकरण की पुष्टि करें' : '✅ Confirm Registration';
     }
@@ -450,8 +455,13 @@ function updateProgressPercent() {
     const bar = document.getElementById('progressFillBar');
     const txt = document.getElementById('progressPercentText');
     if (bar) bar.style.width = pct + '%';
-    if (txt) txt.textContent = pct + '% complete';
+    if (txt) txt.textContent = formText(`${pct}% पूर्ण`, `${pct}% complete`);
 }
+
+document.addEventListener('collector-language-changed', function() {
+    updateProgressPercent();
+    if (document.getElementById('reviewStep')?.style.display === 'block') populateReviewPanel();
+});
 
 // ==========================================
 // REVIEW PANEL POPULATION
@@ -463,8 +473,14 @@ function populateReviewPanel() {
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     const row = (lbl, val) => `<tr><td style="padding:5px 8px;font-weight:600;color:#3A342C;font-size:.78rem;white-space:nowrap;">${esc(lbl)}</td><td style="padding:5px 8px;font-size:.78rem;color:#181511;">${esc(val || '—')}</td></tr>`;
     const sec = (title) => `<tr><td colspan="2" style="padding:6px 8px;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1B3A1A;">${esc(title)}</td></tr>`;
-    const products = fd.products.filter(p => p.name || p.type || p.season || p.quantity).map((p, i) => row(`Product ${i + 1}`, `${p.name} | ${p.type} | ${p.season} | ${p.form} | ${p.quantity} kg`)).join('');
-    panel.innerHTML = `<table style="width:100%;border-collapse:collapse;">${sec('1. Collector Personal Details')}${row('Name', fd.fullName)}${row('Father/Husband', fd.fatherName)}${row('Age / Gender', fd.age + ' / ' + fd.gender)}${row('Mobile', fd.phone)}${row('Village / Panchayat', fd.village + ' / ' + fd.panchayat)}${row('Block / District / State', fd.block + ' / ' + fd.district + ' / ' + fd.state)}${sec('2. Social & Economic Details')}${row('Category', fd.socialCategory)}${row('Family Members', fd.familyMembers)}${row('Main Livelihood', fd.livelihood)}${row('SHG Member', fd.shgMember)}${sec('3. Natural Product Collection')}${row('Collects Natural Plants', fd.collectNatural)}${row('Collection Area', fd.collectionArea)}${products}${row('Product Parts', fd.productParts.join(', '))}${row('Estimated Quantity / Season', fd.estimatedQuantity + ' / ' + fd.collectionSeason)}${row('Current Buyer', fd.currentBuyer)}${row('Cleaning/Drying/Sorting', fd.processingAbility)}${sec('4. Support & Verification')}${row('Requested Support', fd.support.join(', '))}${row('Other Support', fd.assistanceOther)}${row('Declaration', fd.termsAccepted ? 'Accepted' : 'Not accepted')}</table>`;
+    const hi = (typeof window !== 'undefined' && window.currentLang ? window.currentLang : currentLang) === 'hi';
+    const L = hi ? {
+        product:'उत्पाद', name:'नाम', father:'पिता/पति', ageGender:'आयु / लिंग', mobile:'मोबाइल', villagePanchayat:'ग्राम / पंचायत', blockDistrictState:'प्रखंड / जिला / राज्य', category:'श्रेणी', family:'परिवार के सदस्य', livelihood:'मुख्य आजीविका', shg:'स्वयं सहायता समूह सदस्य', natural:'प्राकृतिक पौधों का संग्रह', area:'संग्रह क्षेत्र', parts:'उत्पाद के भाग', quantity:'अनुमानित मात्रा / मौसम', buyer:'वर्तमान खरीदार', processing:'सफाई / सुखाना / छंटाई', support:'अनुरोधित सहयोग', other:'अन्य सहयोग', declaration:'घोषणा', accepted:'स्वीकृत', notAccepted:'स्वीकृत नहीं', sections:['1. संग्रहकर्ता का व्यक्तिगत विवरण','2. सामाजिक एवं आर्थिक विवरण','3. प्राकृतिक उत्पाद संग्रह','4. सहयोग एवं सत्यापन']
+    } : {
+        product:'Product', name:'Name', father:'Father/Husband', ageGender:'Age / Gender', mobile:'Mobile', villagePanchayat:'Village / Panchayat', blockDistrictState:'Block / District / State', category:'Category', family:'Family Members', livelihood:'Main Livelihood', shg:'Self-Help Group Member', natural:'Natural Plant Collection', area:'Collection Area', parts:'Product Parts', quantity:'Estimated Quantity / Season', buyer:'Current Buyer', processing:'Cleaning / Drying / Sorting', support:'Requested Support', other:'Other Support', declaration:'Declaration', accepted:'Accepted', notAccepted:'Not accepted', sections:['1. Collector Personal Details','2. Social & Economic Details','3. Natural Product Collection','4. Support & Verification']
+    };
+    const products = fd.products.filter(p => p.name || p.type || p.season || p.quantity).map((p, i) => row(`${L.product} ${i + 1}`, `${p.name} | ${p.type} | ${p.season} | ${p.form} | ${p.quantity} kg`)).join('');
+    panel.innerHTML = `<table style="width:100%;border-collapse:collapse;">${sec(L.sections[0])}${row(L.name, fd.fullName)}${row(L.father, fd.fatherName)}${row(L.ageGender, fd.age + ' / ' + fd.gender)}${row(L.mobile, fd.phone)}${row(L.villagePanchayat, fd.village + ' / ' + fd.panchayat)}${row(L.blockDistrictState, fd.block + ' / ' + fd.district + ' / ' + fd.state)}${sec(L.sections[1])}${row(L.category, fd.socialCategory)}${row(L.family, fd.familyMembers)}${row(L.livelihood, fd.livelihood)}${row(L.shg, fd.shgMember)}${sec(L.sections[2])}${row(L.natural, fd.collectNatural)}${row(L.area, fd.collectionArea)}${products}${row(L.parts, fd.productParts.join(', '))}${row(L.quantity, fd.estimatedQuantity + ' / ' + fd.collectionSeason)}${row(L.buyer, fd.currentBuyer)}${row(L.processing, fd.processingAbility)}${sec(L.sections[3])}${row(L.support, fd.support.join(', '))}${row(L.other, fd.assistanceOther)}${row(L.declaration, fd.termsAccepted ? L.accepted : L.notAccepted)}</table>`;
 }
 
 // ==========================================
@@ -661,7 +677,7 @@ async function downloadPDFPreview() {
         a.click();
         URL.revokeObjectURL(url);
     } catch (e) {
-        showNotification('PDF download mein error: ' + e.message, 'error');
+        showNotification(formText('PDF डाउनलोड में त्रुटि: ', 'PDF download error: ') + e.message, 'error');
     }
 }
 
